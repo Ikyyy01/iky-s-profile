@@ -39,7 +39,7 @@ export default function About() {
             <div className="eyebrow reveal" style={{ transform: 'rotate(-4deg)' }}>About Me</div>
             <h1 className="display-title reveal delay-1" style={{ marginTop: 20 }}>Adaptable, detail-oriented, and focused on strong execution.</h1>
             <p className="body-text muted reveal delay-2" style={{ marginTop: 20, fontWeight: 500 }}>
-              I&apos;m Muhammad Risky Januar Lubis, an Information Systems student at Universitas Gunadarma with a strong focus on fullstack web development, software engineering, and backend systems.
+              I&apos;m Risky Januar, an Information Systems student at Universitas Gunadarma with a strong focus on fullstack web development, software engineering, and backend systems.
             </p>
             <p className="body-text muted reveal delay-3" style={{ marginTop: 14, fontWeight: 500 }}>
               I enjoy building web products that feel visually strong, easy to use, and maintainable as they grow.
