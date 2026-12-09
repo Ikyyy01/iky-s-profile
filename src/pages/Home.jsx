@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useReveal } from '../hooks/useReveal'
 import SafeImage from '../components/SafeImage'
-import FaceSwap from '../components/FaceSwap'
 
 const css = `
   .home-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: start; }
   .hero-card { padding: 28px; --rotation: -3deg; }
   .hero-photo { overflow: hidden; border-radius: 12px; border: var(--border-width-lg) solid var(--color-ink); box-shadow: var(--shadow-md); }
-  .hero-photo .fs { border-radius: 8px; }
+  .hero-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
   .sticker { display: inline-block; margin-bottom: 18px; padding: 10px 16px; border: var(--border-width-lg) solid var(--color-ink); border-radius: var(--radius-sm); background: var(--color-secondary); font-family: var(--font-mono); font-weight: 700; transform: rotate(-8deg); box-shadow: var(--shadow-md); }
   .hero-actions, .hero-tags, .services-grid, .works-grid, .stats-grid { display: flex; flex-wrap: wrap; gap: 14px; }
   .hero-actions { margin-top: 28px; }
@@ -79,7 +78,7 @@ export default function Home() {
           <div className="hero-card brutal-card reveal-right">
             <div className="sticker">Fullstack Builder</div>
             <div className="hero-photo">
-              <FaceSwap alt="Risky Januar" />
+              <SafeImage src="/photo/Gemini_Generated_Image_9pq8wq9pq8wq9pq8.png" alt="Risky Januar" loading="lazy" />
             </div>
             <div style={{ marginTop: 18 }}>
               <div className="tag yellow" style={{ transform: 'rotate(-5deg)' }}>Fullstack Developer</div>
