@@ -1,3 +1,16 @@
+> ⚠️ **Tema aktif sekarang: Spider-Verse.** Token warna, font (Bangers), dan efek ada di `src/index.css`.
+> Isi dokumen di bawah masih menjelaskan versi neubrutalism awal. Struktur border tebal + hard shadow + rotasi "stiker" tetap dipakai, tapi palet dan tipografi sudah diganti.
+>
+> | Token | Lama | Baru |
+> |---|---|---|
+> | `--color-bg` | `#FFF8E7` | `#0B1E5B` (biru tua) |
+> | `--color-primary` | `#FFC900` | `#E62429` (merah) |
+> | `--color-secondary` | `#FF4FA3` | `#00E5FF` (cyan neon) |
+> | `--color-tertiary` | `#3772FF` | `#2F5BFF` (biru listrik) |
+> | `--font-display` | Archivo Black | Bangers |
+>
+> Catatan: kelas `.tag.yellow` kini berwarna merah dan `.tag.pink` berwarna cyan (nama kelas sengaja tidak diubah).
+
 Design System: Portfolio Neubrutalism
 
 Dokumen referensi visual & komponen untuk membangun website portofolio bergaya neubrutalism — desain yang jujur, berani, dan terasa "tactile" (bisa "disentuh"), tanpa gradient atau efek soft yang generik.
