@@ -51,7 +51,7 @@ export default function About() {
           </div>
           <div className="brutal-card photo-card reveal-right">
             <div style={{ border: 'var(--border-width-lg) solid var(--color-ink)', borderRadius: '12px', aspectRatio: '4 / 5', overflow: 'hidden' }}>
-              <SafeImage src="/photo/profile.jpeg" alt="Risky Januar" loading="lazy" />
+              <SafeImage src="/photo/profile-2.jpeg" alt="Risky Januar" loading="lazy" />
             </div>
             <div style={{ marginTop: 20, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <span className="tag yellow" style={{ transform: 'rotate(-4deg)' }}>Fullstack Developer</span>
