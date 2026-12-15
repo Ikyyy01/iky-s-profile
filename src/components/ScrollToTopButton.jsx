@@ -6,50 +6,52 @@ const styles = `
     right: 24px;
     bottom: 24px;
     z-index: 600;
-    width: 56px;
-    height: 56px;
-    border: var(--border-width-lg) solid var(--color-ink);
-    border-radius: var(--radius-md);
-    background: var(--color-primary);
-    box-shadow: var(--shadow-lg);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #FFFDF7 0%, #F7E8C3 100%);
+    border: 2px solid rgba(94, 154, 87, 0.38);
+    box-shadow: var(--shadow-float);
+    color: var(--meadow-deep);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     font-weight: 800;
-    transform: rotate(-3deg);
-    transition: transform 100ms ease-out, box-shadow 100ms ease-out, opacity 200ms ease-out;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, opacity 0.25s ease;
     opacity: 0;
     pointer-events: none;
+    transform: translateY(12px) scale(0.9);
   }
   .scroll-top-btn.visible {
     opacity: 1;
     pointer-events: auto;
+    transform: translateY(0) scale(1);
   }
   .scroll-top-btn:hover {
-    transform: translate(-4px, -4px) rotate(-3deg);
-    box-shadow: var(--shadow-lg);
+    transform: translateY(-5px) rotate(-4deg) scale(1.06);
+    background: linear-gradient(145deg, #FCE9AC 0%, #F4C553 100%);
+    color: var(--ink-wood);
   }
   .scroll-top-btn:active {
-    transform: translate(4px, 4px) rotate(-3deg);
-    box-shadow: none;
+    transform: translateY(0) scale(0.96);
   }
   @media (max-width: 768px) {
     .scroll-top-btn {
       right: 16px;
       bottom: 16px;
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
     }
   }
 `
 
-export default function ScrollToTop() {
+export default function ScrollToTopButton() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      setVisible(window.scrollY > 500)
+      setVisible(window.scrollY > 420)
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
@@ -62,7 +64,7 @@ export default function ScrollToTop() {
   return (
     <>
       <style>{styles}</style>
-      <button 
+      <button
         className={`scroll-top-btn${visible ? ' visible' : ''}`}
         onClick={scrollToTop}
         aria-label="Scroll to top"

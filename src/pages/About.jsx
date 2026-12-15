@@ -1,33 +1,178 @@
 import { Link } from 'react-router-dom'
+import { motion, useReducedMotion } from 'framer-motion'
 import { useReveal } from '../hooks/useReveal'
 import SafeImage from '../components/SafeImage'
+import { AnimatedHeroTitle, BotanicalSprig, SkillCharmIcon } from '../components/GhibliScenery'
 
 const css = `
-  .about-grid, .edu-grid, .values-grid { display: grid; gap: 24px; }
-  .about-grid { grid-template-columns: 1.1fr .9fr; align-items: start; }
-  .edu-grid { grid-template-columns: repeat(2, 1fr); margin-top: 30px; gap: 20px; }
-  .values-grid { grid-template-columns: repeat(3, 1fr); margin-top: 30px; gap: 20px; }
-  .bio-card, .photo-card, .edu-card, .value-card, .stack-box, .cta-strip { padding: 24px; }
-  .photo-card { --rotation: 3deg; }
-  .edu-card { --rotation: -2deg; }
-  .stack-box { --rotation: 2deg; }
-  .value-card:nth-child(1) { --rotation: -3deg; }
-  .value-card:nth-child(2) { --rotation: 1deg; }
-  .value-card:nth-child(3) { --rotation: -1deg; }
-  .stack-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-  .photo-card img { box-shadow: inset 0 0 0 var(--border-width-sm) rgba(20,20,20,.1); }
-  @media (max-width: 980px) { .about-grid, .edu-grid, .values-grid { grid-template-columns: 1fr; } }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 42px;
+    align-items: center;
+  }
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    margin-top: 32px;
+    gap: 26px;
+    align-items: stretch;
+  }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 32px;
+    gap: 22px;
+  }
+
+  /* Polaroid / Atelier Painting Frame */
+  .polaroid-frame {
+    background: linear-gradient(180deg, #FFFDF9 0%, #F9F1DF 100%);
+    padding: 20px 20px 28px;
+    border-radius: 22px;
+    border: 1.5px solid rgba(124, 102, 72, 0.28);
+    box-shadow:
+      0 22px 46px -12px rgba(56, 74, 52, 0.2),
+      0 6px 16px rgba(98, 76, 46, 0.1),
+      inset 0 0 0 6px rgba(255, 253, 248, 0.7);
+    position: relative;
+    transform: rotate(2deg);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  }
+  .polaroid-frame:hover {
+    transform: translateY(-6px) rotate(0.4deg);
+    box-shadow: 0 28px 54px -12px rgba(56, 74, 52, 0.26);
+  }
+  .polaroid-canvas {
+    border-radius: 14px;
+    aspect-ratio: 4 / 4.8;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid rgba(126, 104, 76, 0.22);
+    box-shadow: inset 0 2px 10px rgba(45, 38, 26, 0.12);
+  }
+  .polaroid-canvas::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 35%, transparent 58%, rgba(246, 225, 184, 0.22) 100%);
+    pointer-events: none;
+  }
+  .polaroid-caption {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Education Journal Card */
+  .edu-card {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .edu-window-art {
+    margin-top: 22px;
+    height: 158px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid #FFFDF7;
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Collectibles Curio Box ("Item Koleksi") */
+  .curio-box {
+    padding: 28px;
+  }
+  .curio-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .collectibles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .collectible-charm {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #FFFDF8 0%, #F7EDD7 100%);
+    border: 1.5px solid rgba(138, 98, 58, 0.28);
+    box-shadow: 0 4px 10px rgba(84, 58, 30, 0.09), inset 0 1px 0 #FFFFFF;
+    font-family: var(--font-rounded);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-wood);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background-color 0.25s ease;
+  }
+  .collectible-charm:hover {
+    transform: translateY(-5px) rotate(-1.8deg) scale(1.03);
+    background: #FFFDF9;
+    box-shadow: 0 12px 22px -6px rgba(84, 58, 30, 0.2), 0 0 0 2px rgba(242, 193, 78, 0.45);
+  }
+  .charm-medallion {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background: rgba(243, 231, 204, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Values Cards */
+  .value-card {
+    padding: 28px 26px;
+  }
+  .value-emblem {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 1.25rem;
+    border: 1.5px solid rgba(84, 112, 82, 0.22);
+  }
+
+  @media (max-width: 980px) {
+    .about-grid,
+    .edu-grid,
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+    .polaroid-frame {
+      transform: none;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+  }
 `
 
 const stack = ['React', 'Vue', 'Next.js', 'Laravel', 'Node.js', 'MySQL', 'TypeScript', 'Figma', 'GitHub', 'Vercel']
+
 const values = [
-  { title: 'Clear', desc: 'I like structure that feels direct, intentional, and easy to understand.' },
-  { title: 'Fast', desc: 'I value quick iteration without losing the core quality of the product.' },
-  { title: 'Functional', desc: 'Design should feel strong visually, but it still has to solve real problems.' },
+  { title: 'Clear', desc: 'I like structure that feels direct, intentional, and easy to understand.', icon: '💧', tint: 'var(--sky-tint)' },
+  { title: 'Fast', desc: 'I value quick iteration without losing the core quality of the product.', icon: '🍃', tint: 'var(--leaf-tint)' },
+  { title: 'Functional', desc: 'Design should feel strong visually, but it still has to solve real problems.', icon: '🧭', tint: 'var(--sun-tint)' },
 ]
 
 export default function About() {
   useReveal()
+  const shouldReduceMotion = useReducedMotion()
 
   return (
     <div>
@@ -36,44 +181,74 @@ export default function About() {
       <section className="page-section page-hero">
         <div className="page-shell about-grid">
           <div>
-            <div className="eyebrow reveal" style={{ transform: 'rotate(-4deg)' }}>About Me</div>
-            <h1 className="display-title reveal delay-1" style={{ marginTop: 20 }}>Adaptable, detail-oriented, and focused on strong execution.</h1>
+            <div className="eyebrow leaf reveal">About Me</div>
+            <AnimatedHeroTitle
+              text="Adaptable, detail-oriented, and focused on strong execution."
+              highlightWords={['adaptable', 'strong']}
+              style={{ marginTop: 20 }}
+            />
             <p className="body-text muted reveal delay-2" style={{ marginTop: 20, fontWeight: 500 }}>
               I&apos;m Risky Januar, an Information Systems student at Universitas Gunadarma with a strong focus on fullstack web development, software engineering, and backend systems.
             </p>
             <p className="body-text muted reveal delay-3" style={{ marginTop: 14, fontWeight: 500 }}>
               I enjoy building web products that feel visually strong, easy to use, and maintainable as they grow.
             </p>
-            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 26 }} className="reveal delay-4">
-              <Link to="/contact" className="brutal-btn" style={{ transform: 'rotate(-2deg)' }}>Get In Touch →</Link>
-              <a href="mailto:riskyjanuarlbs01@gmail.com" className="brutal-btn-outline" style={{ transform: 'rotate(2deg)' }}>Send Email</a>
+            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 28 }} className="reveal delay-4">
+              <Link to="/contact" className="sticker-btn">Get In Touch →</Link>
+              <a href="mailto:riskyjanuarlbs01@gmail.com" className="sticker-btn-outline">Send Email</a>
             </div>
           </div>
-          <div className="brutal-card photo-card reveal-right">
-            <div style={{ border: 'var(--border-width-lg) solid var(--color-ink)', borderRadius: '12px', aspectRatio: '4 / 5', overflow: 'hidden' }}>
+
+          <motion.div
+            className="polaroid-frame reveal-right"
+            animate={shouldReduceMotion ? undefined : { y: [0, -6, 0] }}
+            transition={shouldReduceMotion ? undefined : { duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <div className="washi-tape sage" />
+            <BotanicalSprig style={{ position: 'absolute', top: -10, right: -8, zIndex: 5 }} />
+            <div className="polaroid-canvas">
               <SafeImage src="/photo/profile-2.jpeg" alt="Risky Januar" loading="lazy" />
             </div>
-            <div style={{ marginTop: 20, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <span className="tag yellow" style={{ transform: 'rotate(-4deg)' }}>Fullstack Developer</span>
+            <div className="polaroid-caption">
+              <span className="tag sun">Fullstack Developer</span>
+              <span className="hand-note">Risky Januar (Iky) ✦</span>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       <section className="page-section">
         <div className="page-shell">
-          <div className="eyebrow reveal" style={{ background: 'var(--color-secondary)', transform: 'rotate(4deg)' }}>Background</div>
-          <h2 className="section-title reveal delay-1" style={{ marginTop: 20 }}>Education & focus</h2>
+          <div className="eyebrow peach reveal">Background</div>
+          <h2 className="section-title reveal delay-1" style={{ marginTop: 16 }}>Education &amp; focus</h2>
           <div className="edu-grid">
-            <div className="brutal-card edu-card reveal delay-2">
-              <div className="tag blue" style={{ transform: 'rotate(-4deg)' }}>2023 — Present</div>
-              <h3 style={{ marginTop: 18, fontFamily: 'var(--font-display)', textTransform: 'uppercase', fontSize: '1.4rem' }}>Bachelor of Information Systems</h3>
-              <p className="body-text" style={{ marginTop: 12, fontWeight: 500 }}>Universitas Gunadarma, with a focus on database systems, programming fundamentals, and software engineering.</p>
+            <div className="ghibli-card edu-card reveal delay-2">
+              <div>
+                <span className="tag sky">2023 — Present</span>
+                <h3 className="card-title" style={{ marginTop: 18 }}>Bachelor of Information Systems</h3>
+                <p className="body-text" style={{ marginTop: 12 }}>
+                  Universitas Gunadarma, with a focus on database systems, programming fundamentals, and software engineering.
+                </p>
+              </div>
+              <div className="edu-window-art" aria-hidden="true">
+                <SafeImage src="/illustrations/workshop-desk.jpg" alt="" loading="lazy" />
+              </div>
             </div>
-            <div className="brutal-card stack-box reveal delay-3">
-              <div className="tag pink" style={{ transform: 'rotate(3deg)' }}>Stack Toolkit</div>
-              <div className="stack-list">
-                {stack.map((item, index) => <span key={item} className={`tag ${index % 3 === 0 ? 'yellow' : index % 3 === 1 ? 'pink' : 'blue'}`}>{item}</span>)}
+
+            <div className="wood-card curio-box reveal delay-3">
+              <div className="curio-header">
+                <span className="tag peach">Stack Toolkit</span>
+                <span className="hand-note" style={{ color: 'var(--ink-wood)' }}>✦ Studio Collectibles</span>
+              </div>
+              <div className="collectibles-grid">
+                {stack.map((item) => (
+                  <div key={item} className="collectible-charm">
+                    <span className="charm-medallion">
+                      <SkillCharmIcon name={item} />
+                    </span>
+                    <span>{item}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -82,13 +257,19 @@ export default function About() {
 
       <section className="page-section">
         <div className="page-shell">
-          <div className="eyebrow reveal" style={{ background: 'var(--color-tertiary)', color: '#fff', transform: 'rotate(-5deg)' }}>Values</div>
-          <h2 className="section-title reveal delay-1" style={{ marginTop: 20 }}>How I work</h2>
+          <div className="eyebrow sky reveal">Values</div>
+          <h2 className="section-title reveal delay-1" style={{ marginTop: 16 }}>How I work</h2>
           <div className="values-grid">
             {values.map((value, index) => (
-              <div key={value.title} className={`brutal-card value-card reveal delay-${index + 1}`} style={{ background: index === 0 ? 'var(--color-primary)' : index === 1 ? 'var(--color-secondary)' : 'var(--color-surface)' }}>
-                <h3 style={{ fontFamily: 'var(--font-display)', textTransform: 'uppercase', fontSize: '1.4rem' }}>{value.title}</h3>
-                <p className="body-text" style={{ marginTop: 12, fontWeight: 600 }}>{value.desc}</p>
+              <div
+                key={value.title}
+                className={`ghibli-card value-card reveal delay-${index + 1}`}
+              >
+                <div className="value-emblem" style={{ background: value.tint }} aria-hidden="true">
+                  {value.icon}
+                </div>
+                <h3 className="card-title">{value.title}</h3>
+                <p className="body-text" style={{ marginTop: 10 }}>{value.desc}</p>
               </div>
             ))}
           </div>

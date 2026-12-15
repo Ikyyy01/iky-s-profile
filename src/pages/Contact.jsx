@@ -1,36 +1,163 @@
 import { useState } from 'react'
 import { useReveal } from '../hooks/useReveal'
+import SafeImage from '../components/SafeImage'
+import { AnimatedHeroTitle, BotanicalSprig } from '../components/GhibliScenery'
 
 const css = `
-  .contact-grid, .meta-grid { display: grid; gap: 32px; }
-  .contact-grid { grid-template-columns: .9fr 1.1fr; }
-  .meta-grid { grid-template-columns: repeat(3, 1fr); margin-top: 30px; gap: 20px; }
-  .info-card, .form-card, .meta-card { padding: 28px; }
-  .info-card { --rotation: -2deg; }
-  .form-card { --rotation: 2deg; }
-  .meta-card:nth-child(1) { --rotation: 3deg; }
-  .meta-card:nth-child(2) { --rotation: -1deg; }
-  .meta-card:nth-child(3) { --rotation: 2deg; }
-  .contact-list, .social-row { display: grid; gap: 14px; margin-top: 20px; }
-  .social-row { display: flex; flex-wrap: wrap; }
-  .contact-item { padding: 18px; border: var(--border-width-lg) solid var(--color-ink); border-radius: var(--radius-md); background: var(--color-muted); box-shadow: var(--shadow-sm); }
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .form-label { display: block; margin-bottom: 10px; font-family: var(--font-mono); font-size: .85rem; font-weight: 800; text-transform: uppercase; }
-  .submit-btn { width: 100%; border: none; font-size: 1.1rem; text-transform: uppercase; }
-  .field-error { margin-top: 8px; font-size: .85rem; font-weight: 700; color: var(--color-danger); }
-  .input-error { border-color: var(--color-danger); box-shadow: 6px 6px 0 var(--color-danger); }
-  .form-error, .toast { margin-top: 12px; padding: 16px 20px; border: var(--border-width-lg) solid var(--color-ink); border-radius: var(--radius-md); box-shadow: var(--shadow-md); font-weight: 700; }
-  .form-error { background: var(--color-danger); color: #fff; }
-  .toast { position: fixed; right: 24px; bottom: 24px; background: var(--color-success); transform: rotate(-2deg); }
-  @media (max-width: 980px) { .contact-grid, .form-grid, .meta-grid { grid-template-columns: 1fr; } }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 12px;
+    gap: 20px;
+  }
+  .info-card,
+  .form-card {
+    padding: 30px 28px;
+    background: rgba(255, 252, 244, 0.92);
+  }
+  .sunset-vignette {
+    height: 136px;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-top: 18px;
+    border: 2px solid #FFFDF7;
+    box-shadow: 0 10px 24px rgba(132, 78, 52, 0.16);
+    position: relative;
+  }
+  .contact-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .contact-item {
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(145deg, #FFFDF9 0%, #FBF0DF 100%);
+    border: 1.5px solid rgba(188, 128, 96, 0.24);
+    box-shadow: 0 4px 12px rgba(110, 74, 48, 0.06);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .contact-item:hover {
+    transform: translateX(4px);
+    border-color: rgba(214, 124, 96, 0.45);
+  }
+  .contact-value {
+    margin-top: 8px;
+    font-weight: 700;
+    color: var(--ink-main);
+    word-break: break-word;
+  }
+  .contact-value a {
+    text-decoration: none;
+    border-bottom: 1.5px dashed rgba(184, 102, 76, 0.45);
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .contact-value a:hover {
+    color: #A84A35;
+    border-color: #A84A35;
+  }
+  .social-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  /* Countryside Airmail Letter Top Strip */
+  .letter-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .letter-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #E58D73 0px,
+      #E58D73 12px,
+      #FFFDF7 12px,
+      #FFFDF7 20px,
+      #7BA888 20px,
+      #7BA888 32px,
+      #FFFDF7 32px,
+      #FFFDF7 40px
+    );
+    opacity: 0.85;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--font-rounded);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-wood);
+  }
+  .submit-btn {
+    width: 100%;
+    font-size: 1.04rem;
+    min-height: 52px;
+  }
+  .field-error {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--danger-berry);
+  }
+  .form-error {
+    margin-top: 10px;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: #FDEAE8;
+    border: 1.5px solid rgba(200, 90, 83, 0.45);
+    color: #8E302A;
+    font-weight: 700;
+  }
+  .toast {
+    position: fixed;
+    right: 24px;
+    bottom: 88px;
+    z-index: 800;
+    padding: 16px 22px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, #4E8B57, #366944);
+    color: #FFFDF7;
+    border: 2px solid #FFFDF7;
+    box-shadow: var(--shadow-float);
+    font-family: var(--font-rounded);
+    font-weight: 600;
+  }
+  .meta-card {
+    padding: 24px;
+  }
+  @media (max-width: 980px) {
+    .contact-grid,
+    .form-grid,
+    .meta-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 `
 
 const contacts = [
-  { label: 'Email', value: 'riskyjanuarlbs01@gmail.com', href: 'mailto:riskyjanuarlbs01@gmail.com' },
-  { label: 'GitHub', value: 'github.com/Ikyyy01', href: 'https://github.com/Ikyyy01' },
-  { label: 'LinkedIn', value: 'linkedin.com/in/muhammad-risky-januar-lubis-a3b554350', href: 'https://www.linkedin.com/in/muhammad-risky-januar-lubis-a3b554350/' },
-  { label: 'Location', value: 'Indonesia', href: null },
-  { label: 'Response', value: 'Usually within 24 hours', href: null },
+  { label: 'Email', value: 'riskyjanuarlbs01@gmail.com', href: 'mailto:riskyjanuarlbs01@gmail.com', tagTone: 'peach' },
+  { label: 'GitHub', value: 'github.com/Ikyyy01', href: 'https://github.com/Ikyyy01', tagTone: 'sun' },
+  { label: 'LinkedIn', value: 'linkedin.com/in/muhammad-risky-januar-lubis-a3b554350', href: 'https://www.linkedin.com/in/muhammad-risky-januar-lubis-a3b554350/', tagTone: 'sky' },
+  { label: 'Location', value: 'Indonesia', href: null, tagTone: 'leaf' },
+  { label: 'Response', value: 'Usually within 24 hours', href: null, tagTone: 'sun' },
 ]
 
 export default function Contact() {
@@ -41,13 +168,13 @@ export default function Contact() {
   const [touched, setTouched] = useState({ name: false, email: false, subject: false, message: false })
   useReveal()
 
-  const onChange = event => {
+  const onChange = (event) => {
     if (error) setError('')
-    setForm(current => ({ ...current, [event.target.name]: event.target.value }))
+    setForm((current) => ({ ...current, [event.target.name]: event.target.value }))
   }
 
-  const onBlur = event => {
-    setTouched(current => ({ ...current, [event.target.name]: true }))
+  const onBlur = (event) => {
+    setTouched((current) => ({ ...current, [event.target.name]: true }))
   }
 
   const fieldErrors = {
@@ -56,7 +183,7 @@ export default function Contact() {
     message: !form.message.trim() ? 'Message is required.' : form.message.trim().length < 10 ? 'Message must be at least 10 characters.' : '',
   }
 
-  const onSubmit = async event => {
+  const onSubmit = async (event) => {
     event.preventDefault()
     setTouched({ name: true, email: true, subject: true, message: true })
     if (fieldErrors.name || fieldErrors.email || fieldErrors.message) return
@@ -86,78 +213,138 @@ export default function Contact() {
     <div>
       <style>{css}</style>
 
-      <section className="page-section page-hero">
+      <section className="page-section page-hero" style={{ paddingBottom: 24 }}>
         <div className="page-shell">
-          <div className="eyebrow reveal">Contact</div>
-          <h1 className="display-title reveal delay-1" style={{ marginTop: 20 }}>Let&apos;s talk about your next project.</h1>
-          <p className="body-text muted reveal delay-2" style={{ marginTop: 20 }}>The form and contact blocks are chunky, bordered, and clear to match the visual system.</p>
+          <div className="eyebrow peach reveal">Contact</div>
+          <AnimatedHeroTitle
+            text="Let's talk about your next project."
+            highlightWords={['talk', 'next']}
+            style={{ marginTop: 20 }}
+          />
+          <p className="body-text muted reveal delay-2" style={{ marginTop: 20 }}>
+            The form and contact blocks are chunky, bordered, and clear to match the visual system.
+          </p>
         </div>
       </section>
 
-      <section className="page-section">
+      <section className="page-section" style={{ paddingTop: 24 }}>
         <div className="page-shell contact-grid">
-          <div className="brutal-card info-card reveal">
-            <div className="eyebrow" style={{ background: 'var(--color-secondary)' }}>Reach Out</div>
+          <div className="ghibli-card info-card reveal">
+            <div className="eyebrow sun">Reach Out</div>
+            <div className="sunset-vignette" aria-hidden="true">
+              <SafeImage src="/illustrations/sunset-valley.jpg" alt="" loading="lazy" />
+            </div>
             <div className="contact-list">
-              {contacts.map(item => (
+              {contacts.map((item) => (
                 <div key={item.label} className="contact-item">
-                  <div className="tag blue">{item.label}</div>
-                  <div style={{ marginTop: 10 }}>
-                    {item.href ? <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{item.value}</a> : <span>{item.value}</span>}
+                  <span className={`tag ${item.tagTone}`}>{item.label}</span>
+                  <div className="contact-value">
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target={item.href.startsWith('http') ? '_blank' : undefined}
+                        rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      >
+                        {item.value}
+                      </a>
+                    ) : (
+                      <span>{item.value}</span>
+                    )}
                   </div>
                 </div>
               ))}
             </div>
             <div className="social-row">
-              <a href="https://github.com/Ikyyy01" target="_blank" rel="noopener noreferrer" className="brutal-btn-outline">GitHub</a>
-              <a href="https://www.linkedin.com/in/muhammad-risky-januar-lubis-a3b554350/" target="_blank" rel="noopener noreferrer" className="brutal-btn-outline">LinkedIn</a>
-              <a href="mailto:riskyjanuarlbs01@gmail.com" className="brutal-btn">Email</a>
+              <a href="https://github.com/Ikyyy01" target="_blank" rel="noopener noreferrer" className="sticker-btn-outline">GitHub</a>
+              <a href="https://www.linkedin.com/in/muhammad-risky-januar-lubis-a3b554350/" target="_blank" rel="noopener noreferrer" className="sticker-btn-outline">LinkedIn</a>
+              <a href="mailto:riskyjanuarlbs01@gmail.com" className="sticker-btn sunset">Email</a>
             </div>
           </div>
 
-          <div className="brutal-card form-card reveal delay-1">
-            <div className="eyebrow">Send a Message</div>
-            <form onSubmit={onSubmit} style={{ display: 'grid', gap: 18, marginTop: 24 }}>
+          <div className="ghibli-card form-card letter-card reveal delay-1">
+            <BotanicalSprig style={{ position: 'absolute', top: 18, right: 18 }} />
+            <div className="eyebrow peach">Send a Message</div>
+            <form onSubmit={onSubmit} style={{ display: 'grid', gap: 18, marginTop: 24 }} noValidate>
               <div className="form-grid">
                 <div>
                   <label className="form-label" htmlFor="name">Name</label>
-                  <input className={`brutal-input${touched.name && fieldErrors.name ? ' input-error' : ''}`} type="text" id="name" name="name" value={form.name} onChange={onChange} onBlur={onBlur} required />
+                  <input
+                    className={`ghibli-input${touched.name && fieldErrors.name ? ' input-error' : ''}`}
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={form.name}
+                    onChange={onChange}
+                    onBlur={onBlur}
+                    required
+                  />
                   {touched.name && fieldErrors.name ? <div className="field-error">{fieldErrors.name}</div> : null}
                 </div>
                 <div>
                   <label className="form-label" htmlFor="email">Email</label>
-                  <input className={`brutal-input${touched.email && fieldErrors.email ? ' input-error' : ''}`} type="email" id="email" name="email" value={form.email} onChange={onChange} onBlur={onBlur} required />
+                  <input
+                    className={`ghibli-input${touched.email && fieldErrors.email ? ' input-error' : ''}`}
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={form.email}
+                    onChange={onChange}
+                    onBlur={onBlur}
+                    required
+                  />
                   {touched.email && fieldErrors.email ? <div className="field-error">{fieldErrors.email}</div> : null}
                 </div>
               </div>
               <div>
                 <label className="form-label" htmlFor="subject">Subject</label>
-                <input className="brutal-input" type="text" id="subject" name="subject" value={form.subject} onChange={onChange} />
+                <input
+                  className="ghibli-input"
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  value={form.subject}
+                  onChange={onChange}
+                />
               </div>
               <div>
                 <label className="form-label" htmlFor="message">Message</label>
-                <textarea className={`brutal-textarea${touched.message && fieldErrors.message ? ' input-error' : ''}`} id="message" name="message" value={form.message} onChange={onChange} onBlur={onBlur} required />
+                <textarea
+                  className={`ghibli-textarea${touched.message && fieldErrors.message ? ' input-error' : ''}`}
+                  id="message"
+                  name="message"
+                  value={form.message}
+                  onChange={onChange}
+                  onBlur={onBlur}
+                  required
+                />
                 {touched.message && fieldErrors.message ? <div className="field-error">{fieldErrors.message}</div> : null}
               </div>
-              <button type="submit" className="brutal-btn submit-btn" disabled={sending}>{sending ? 'Sending...' : 'Send Message'}</button>
+              <button type="submit" className="sticker-btn sunset submit-btn" disabled={sending}>
+                {sending ? 'Sending...' : 'Send Message'}
+              </button>
               {error ? <div className="form-error">{error}</div> : null}
             </form>
           </div>
         </div>
       </section>
 
-      <section className="page-section">
+      <section className="page-section" style={{ paddingTop: 16 }}>
         <div className="page-shell meta-grid reveal">
           {['WIB (UTC+7)', 'ID · EN', 'Open for Projects'].map((value, index) => (
-            <div key={value} className="brutal-card meta-card" style={{ background: index === 0 ? 'var(--color-primary)' : index === 1 ? 'var(--color-secondary)' : 'var(--color-surface)' }}>
-              <div className="tag blue">{index === 0 ? 'Timezone' : index === 1 ? 'Languages' : 'Status'}</div>
-              <div className="section-title" style={{ marginTop: 16, fontSize: '1.5rem' }}>{value}</div>
+            <div
+              key={value}
+              className={index === 1 ? 'wood-card meta-card' : 'ghibli-card meta-card'}
+            >
+              <span className={`tag ${index === 0 ? 'sun' : index === 1 ? 'peach' : 'leaf'}`}>
+                {index === 0 ? 'Timezone' : index === 1 ? 'Languages' : 'Status'}
+              </span>
+              <div className="card-title" style={{ marginTop: 14, fontSize: '1.45rem' }}>{value}</div>
             </div>
           ))}
         </div>
       </section>
 
-      {toast ? <div className="toast">Message sent. I'll get back to you soon.</div> : null}
+      {toast ? <div className="toast">✦ Message sent. I&apos;ll get back to you soon.</div> : null}
     </div>
   )
 }
