@@ -41,7 +41,7 @@ const css = `
     height: 10px;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #FCE6A6, #A8763E);
-    box-shadow: 0 2px 4px rgba(58, 38, 18, 0.3);
+    box-shadow: 0 2px 4px rgba(18, 14, 10, 0.35);
   }
   .project-thumb {
     height: 244px;
@@ -49,8 +49,8 @@ const css = `
     border-radius: 18px;
     overflow: hidden;
     position: relative;
-    border: 3px solid rgba(255, 253, 247, 0.9);
-    box-shadow: 0 8px 20px rgba(64, 50, 32, 0.12);
+    border: 3px solid var(--frame-border);
+    box-shadow: 0 8px 20px rgba(18, 16, 24, 0.18);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -64,12 +64,12 @@ const css = `
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(46, 36, 24, 0.16);
+    background: rgba(24, 20, 18, 0.24);
   }
   .ongoing-pill {
     padding: 10px 20px;
     border-radius: 999px;
-    background: rgba(255, 253, 247, 0.92);
+    background: var(--surface-paper-solid);
     border: 1.5px solid var(--border-wood);
     box-shadow: var(--shadow-float);
     font-size: 1.75rem;
@@ -84,8 +84,8 @@ const css = `
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: rgba(255, 253, 247, 0.78);
-    border: 1px solid rgba(114, 92, 64, 0.22);
+    background: var(--surface-paper-solid);
+    border: 1px solid var(--border-paper-strong);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -103,7 +103,7 @@ const css = `
     margin-top: 44px;
     padding: 40px 36px;
     overflow: hidden;
-    background: linear-gradient(135deg, rgba(255, 253, 247, 0.95) 0%, rgba(253, 240, 196, 0.84) 100%);
+    background: var(--surface-cta-portfolio);
   }
   @media (max-width: 900px) {
     .project-grid {
@@ -183,6 +183,7 @@ export default function Portfolio() {
             {['all', 'web', 'ongoing'].map((filter) => (
               <button
                 key={filter}
+                type="button"
                 className={active === filter ? 'sticker-btn warm' : 'sticker-btn-outline'}
                 onClick={() => setActive(filter)}
                 style={{ textTransform: 'capitalize' }}
@@ -240,7 +241,7 @@ export default function Portfolio() {
                         style={{
                           marginTop: 12,
                           flex: 1,
-                          color: isWood ? 'rgba(62, 42, 27, 0.84)' : 'var(--ink-soft)',
+                          color: isWood ? 'var(--ink-wood-soft)' : 'var(--ink-soft)',
                         }}
                       >
                         {project.desc}

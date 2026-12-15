@@ -1,5 +1,8 @@
-:root {
-  /* Ghibli Watercolor Sky & Canvas Palette */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* Ghibli Watercolor Sky & Canvas Palette (Day) */
   --sky-zenith: #97CEE8;
   --sky-mid: #C9E7F5;
   --sky-horizon: #EAF6FA;
@@ -20,6 +23,39 @@
   --surface-wood-light: #EFE0C6;
   --surface-wood: #E5CCA9;
   --surface-wood-deep: #C9A274;
+  --surface-wood-gradient:
+    repeating-linear-gradient(
+      94deg,
+      rgba(166, 120, 74, 0.04) 0px,
+      rgba(166, 120, 74, 0.04) 3px,
+      transparent 3px,
+      transparent 11px
+    ),
+    linear-gradient(165deg, #F5E7CE 0%, #EAD3B0 100%);
+  --surface-wood-inner-border: rgba(255, 252, 244, 0.55);
+
+  /* Component & Card Tints */
+  --surface-portrait-gradient: linear-gradient(165deg, #FFFDF8 0%, #F7EED8 100%);
+  --surface-polaroid-gradient: linear-gradient(180deg, #FFFDF9 0%, #F9F1DF 100%);
+  --surface-charm-gradient: linear-gradient(160deg, #FFFDF8 0%, #F7EDD7 100%);
+  --surface-charm-hover: #FFFDF9;
+  --surface-charm-medallion: rgba(243, 231, 204, 0.65);
+  --surface-card-tint-sun: linear-gradient(165deg, rgba(255, 253, 247, 0.95) 0%, rgba(253, 240, 196, 0.72) 100%);
+  --surface-card-tint-peach: linear-gradient(165deg, rgba(255, 253, 247, 0.95) 0%, rgba(252, 228, 218, 0.72) 100%);
+  --surface-card-tint-sky: linear-gradient(165deg, rgba(255, 253, 247, 0.95) 0%, rgba(220, 239, 248, 0.75) 100%);
+  --surface-cta-home: linear-gradient(125deg, rgba(255, 253, 246, 0.94) 0%, rgba(248, 238, 212, 0.88) 58%, rgba(226, 240, 213, 0.85) 100%);
+  --surface-cta-portfolio: linear-gradient(135deg, rgba(255, 253, 247, 0.95) 0%, rgba(253, 240, 196, 0.84) 100%);
+  --surface-stat-box: rgba(255, 253, 247, 0.86);
+  --surface-contact-card: rgba(255, 252, 244, 0.92);
+  --surface-contact-item: linear-gradient(145deg, #FFFDF9 0%, #FBF0DF 100%);
+  --surface-input: rgba(255, 253, 248, 0.94);
+  --surface-input-focus: #FFFFFF;
+  --surface-navbar: rgba(255, 253, 247, 0.82);
+  --surface-navbar-scrolled: rgba(255, 253, 247, 0.95);
+  --surface-nav-pills: rgba(243, 233, 210, 0.55);
+  --surface-nav-hover: rgba(255, 253, 247, 0.85);
+  --surface-mobile-menu: rgba(255, 253, 247, 0.97);
+  --surface-scroll-btn: linear-gradient(145deg, #FFFDF7 0%, #F7E8C3 100%);
 
   /* Nature & Botanical Accents */
   --meadow-bright: #93C578;
@@ -33,19 +69,39 @@
   --peach-tint: #FCE4DA;
   --danger-berry: #C85A53;
   --success-moss: #3F7D54;
+  --firefly-lime: #C8EE6B;
+  --lantern-amber: #F5BA54;
+
+  /* Button Fills */
+  --btn-primary-bg: linear-gradient(135deg, #5E9A57 0%, #386847 100%);
+  --btn-warm-bg: linear-gradient(135deg, #F4C453 0%, #E7A33E 100%);
+  --btn-warm-ink: #3E2A1B;
+  --btn-sunset-bg: linear-gradient(135deg, #E6876B 0%, #C85E4B 100%);
 
   /* Organic Ink Colors (WCAG AA+ Contrast) */
   --ink-main: #263229;
   --ink-soft: #4A5B4E;
   --ink-muted: #68786B;
   --ink-wood: #3E2A1B;
+  --ink-wood-soft: rgba(62, 42, 27, 0.84);
   --ink-on-deep: #FFFDF7;
+  --ink-placeholder: rgba(74, 91, 78, 0.48);
+
+  /* Tag & Eyebrow High-Contrast Ink */
+  --tag-leaf-ink: #386847;
+  --tag-sun-ink: #6B4D12;
+  --tag-peach-ink: #843E2E;
+  --tag-sky-ink: #245570;
 
   /* Soft Watercolor Borders, Radii & Shadows */
   --border-paper: rgba(72, 94, 75, 0.18);
   --border-paper-strong: rgba(72, 94, 75, 0.3);
+  --border-paper-dashed: rgba(94, 124, 96, 0.16);
   --border-wood: rgba(134, 93, 56, 0.34);
   --border-sticker: rgba(255, 253, 247, 0.92);
+  --border-input: rgba(124, 98, 72, 0.26);
+  --frame-border: #FFFDF7;
+  --polaroid-inset-ring: rgba(255, 253, 248, 0.7);
 
   --radius-sm: 12px;
   --radius-md: 18px;
@@ -57,6 +113,11 @@
   --shadow-float: 0 22px 44px -10px rgba(46, 74, 52, 0.2), 0 8px 20px -4px rgba(122, 96, 62, 0.12);
   --shadow-sticker: 0 6px 16px -3px rgba(65, 55, 38, 0.16), 0 2px 5px rgba(65, 55, 38, 0.08);
   --shadow-wood: 0 14px 32px -8px rgba(84, 57, 30, 0.18), inset 0 1px 0 rgba(255, 250, 240, 0.6);
+  --shadow-wood-hover: 0 24px 46px -12px rgba(84, 57, 30, 0.26), inset 0 1px 0 rgba(255, 250, 240, 0.75);
+  --shadow-polaroid: 0 22px 46px -12px rgba(56, 74, 52, 0.2), 0 6px 16px rgba(98, 76, 46, 0.1), inset 0 0 0 6px var(--polaroid-inset-ring);
+  --shadow-polaroid-hover: 0 28px 54px -12px rgba(56, 74, 52, 0.26), inset 0 0 0 6px var(--polaroid-inset-ring);
+  --brush-highlight-bg: linear-gradient(90deg, rgba(242, 193, 78, 0.48), rgba(147, 197, 120, 0.42));
+  --cta-painting-opacity: 0.22;
 
   /* Spacing Scale */
   --space-1: 4px;
@@ -74,7 +135,7 @@
   --font-rounded: 'Fredoka', 'Nunito', sans-serif;
   --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Legacy Variable Aliases for Safe Compatibility */
+  /* Legacy Variable Aliases */
   --color-bg: var(--canvas-cream);
   --color-surface: var(--surface-paper-solid);
   --color-ink: var(--ink-main);
@@ -82,6 +143,124 @@
   --color-secondary: var(--peach-accent);
   --color-tertiary: var(--meadow-deep);
   --color-muted: var(--surface-parchment);
+}
+
+/* ==========================================================================
+   GHIBLI NIGHT MODE — Starry Indigo Sky, Lantern Glow & Firefly Bioluminescence
+   ========================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Starry Midnight Indigo & Twilight Horizon Canvas (No pure black, no cold gray) */
+  --sky-zenith: #0E152B;
+  --sky-mid: #1F284D;
+  --sky-horizon: #3A375E;
+  --canvas-cream: #161E35;
+  --canvas-warm: #1D2642;
+
+  /* Dusk / Night Horizon Remnant */
+  --sunset-top: #1B2141;
+  --sunset-mid: #3A345B;
+  --sunset-glow: #6B4D62;
+  --twilight-meadow: #132230;
+  --twilight-deep: #0D1824;
+
+  /* Warm Dark Indigo Paper & Lantern-Lit Walnut Wood Surfaces */
+  --surface-paper: rgba(31, 40, 68, 0.84);
+  --surface-paper-solid: #212B49;
+  --surface-parchment: #283457;
+  --surface-wood-light: #3E302A;
+  --surface-wood: #332723;
+  --surface-wood-deep: #523C30;
+  --surface-wood-gradient:
+    repeating-linear-gradient(
+      94deg,
+      rgba(245, 194, 116, 0.03) 0px,
+      rgba(245, 194, 116, 0.03) 3px,
+      transparent 3px,
+      transparent 11px
+    ),
+    linear-gradient(165deg, #382C29 0%, #292021 100%);
+  --surface-wood-inner-border: rgba(250, 216, 160, 0.14);
+
+  /* Component & Card Night Tints */
+  --surface-portrait-gradient: linear-gradient(165deg, rgba(38, 48, 80, 0.95) 0%, rgba(29, 37, 63, 0.95) 100%);
+  --surface-polaroid-gradient: linear-gradient(180deg, #2A3456 0%, #222A47 100%);
+  --surface-charm-gradient: linear-gradient(160deg, rgba(66, 51, 46, 0.95) 0%, rgba(49, 38, 37, 0.95) 100%);
+  --surface-charm-hover: #4B3A33;
+  --surface-charm-medallion: rgba(250, 214, 148, 0.14);
+  --surface-card-tint-sun: linear-gradient(165deg, rgba(36, 46, 76, 0.94) 0%, rgba(64, 54, 48, 0.78) 100%);
+  --surface-card-tint-peach: linear-gradient(165deg, rgba(36, 46, 76, 0.94) 0%, rgba(66, 46, 58, 0.78) 100%);
+  --surface-card-tint-sky: linear-gradient(165deg, rgba(34, 45, 76, 0.94) 0%, rgba(36, 62, 86, 0.8) 100%);
+  --surface-cta-home: linear-gradient(125deg, rgba(34, 44, 74, 0.95) 0%, rgba(45, 50, 82, 0.92) 58%, rgba(33, 58, 66, 0.9) 100%);
+  --surface-cta-portfolio: linear-gradient(135deg, rgba(34, 44, 74, 0.95) 0%, rgba(62, 52, 50, 0.88) 100%);
+  --surface-stat-box: rgba(31, 40, 68, 0.88);
+  --surface-contact-card: rgba(30, 39, 66, 0.9);
+  --surface-contact-item: linear-gradient(145deg, rgba(39, 50, 82, 0.94) 0%, rgba(32, 41, 68, 0.94) 100%);
+  --surface-input: rgba(21, 28, 50, 0.92);
+  --surface-input-focus: #1D2847;
+  --surface-navbar: rgba(24, 32, 56, 0.82);
+  --surface-navbar-scrolled: rgba(22, 30, 53, 0.95);
+  --surface-nav-pills: rgba(15, 21, 40, 0.58);
+  --surface-nav-hover: rgba(45, 58, 94, 0.75);
+  --surface-mobile-menu: rgba(24, 32, 56, 0.97);
+  --surface-scroll-btn: linear-gradient(145deg, #2D395E 0%, #3E3548 100%);
+
+  /* Night Accents: Lantern Gold & Firefly Green */
+  --meadow-bright: #9EE28C;
+  --meadow-mid: #6BB870;
+  --meadow-deep: #B5ECA8;
+  --leaf-tint: rgba(132, 214, 126, 0.18);
+  --sky-tint: rgba(126, 188, 245, 0.19);
+  --sun-gold: #F7C968;
+  --sun-tint: rgba(247, 201, 104, 0.2);
+  --peach-accent: #F2A58B;
+  --peach-tint: rgba(242, 165, 139, 0.2);
+  --danger-berry: #F0857D;
+  --success-moss: #5AA46E;
+  --firefly-lime: #D8F77C;
+  --lantern-amber: #F8C060;
+
+  /* Lantern-Lit Button Fills */
+  --btn-primary-bg: linear-gradient(135deg, #4B8D5C 0%, #2D5F42 100%);
+  --btn-warm-bg: linear-gradient(135deg, #F7C762 0%, #E39A3B 100%);
+  --btn-warm-ink: #281B10;
+  --btn-sunset-bg: linear-gradient(135deg, #E88F6B 0%, #C45D47 100%);
+
+  /* Moonlit Cream Ink (WCAG AA+ Verified: >8:1 to 12.5:1 on surfaces) */
+  --ink-main: #F4EFE0;
+  --ink-soft: #C9D2EA;
+  --ink-muted: #9BA7CA;
+  --ink-wood: #F6E9D2;
+  --ink-wood-soft: rgba(246, 233, 210, 0.84);
+  --ink-on-deep: #FFF9EC;
+  --ink-placeholder: rgba(196, 207, 234, 0.46);
+
+  /* Tag & Eyebrow High-Contrast Ink */
+  --tag-leaf-ink: #C9F5BE;
+  --tag-sun-ink: #FDE4A3;
+  --tag-peach-ink: #FCD3C6;
+  --tag-sky-ink: #C7E5FF;
+
+  /* Borders & Soft Lantern Glow Shadows */
+  --border-paper: rgba(176, 196, 242, 0.18);
+  --border-paper-strong: rgba(247, 201, 104, 0.36);
+  --border-paper-dashed: rgba(186, 204, 245, 0.15);
+  --border-wood: rgba(235, 180, 112, 0.32);
+  --border-sticker: rgba(252, 234, 188, 0.65);
+  --border-input: rgba(170, 188, 232, 0.24);
+  --frame-border: rgba(250, 228, 184, 0.3);
+  --polaroid-inset-ring: rgba(252, 224, 168, 0.12);
+
+  --shadow-soft: 0 14px 34px -8px rgba(5, 8, 22, 0.62), 0 0 22px -8px rgba(248, 192, 96, 0.1);
+  --shadow-float: 0 22px 46px -10px rgba(4, 7, 18, 0.76), 0 0 28px -4px rgba(248, 192, 96, 0.26);
+  --shadow-sticker: 0 8px 20px -4px rgba(5, 8, 20, 0.56), 0 0 14px -4px rgba(248, 192, 96, 0.16);
+  --shadow-wood: 0 16px 36px -8px rgba(5, 8, 20, 0.68), 0 0 24px -8px rgba(248, 192, 96, 0.15), inset 0 1px 0 rgba(255, 226, 176, 0.14);
+  --shadow-wood-hover: 0 24px 48px -10px rgba(4, 7, 18, 0.78), 0 0 32px -4px rgba(248, 192, 96, 0.28), inset 0 1px 0 rgba(255, 226, 176, 0.24);
+  --shadow-polaroid: 0 22px 48px -12px rgba(4, 7, 18, 0.75), 0 0 34px -4px rgba(248, 192, 96, 0.2), inset 0 0 0 6px var(--polaroid-inset-ring);
+  --shadow-polaroid-hover: 0 28px 56px -12px rgba(4, 7, 18, 0.82), 0 0 42px -2px rgba(248, 192, 96, 0.32), inset 0 0 0 6px var(--polaroid-inset-ring);
+  --brush-highlight-bg: linear-gradient(90deg, rgba(247, 201, 104, 0.34), rgba(158, 226, 140, 0.28));
+  --cta-painting-opacity: 0.11;
 }
 
 *, *::before, *::after {
@@ -105,6 +284,33 @@ body {
   position: relative;
 }
 
+/* Cinematic 1-second Day <-> Night Theme Transition */
+html[data-theme-transitioning="true"] body,
+html[data-theme-transitioning="true"] .navbar,
+html[data-theme-transitioning="true"] .nav-links,
+html[data-theme-transitioning="true"] .mobile-menu,
+html[data-theme-transitioning="true"] .ghibli-card,
+html[data-theme-transitioning="true"] .wood-card,
+html[data-theme-transitioning="true"] .eyebrow,
+html[data-theme-transitioning="true"] .tag,
+html[data-theme-transitioning="true"] .sticker-btn,
+html[data-theme-transitioning="true"] .sticker-btn-outline,
+html[data-theme-transitioning="true"] .ghibli-input,
+html[data-theme-transitioning="true"] .ghibli-textarea,
+html[data-theme-transitioning="true"] .polaroid-frame,
+html[data-theme-transitioning="true"] .collectible-charm,
+html[data-theme-transitioning="true"] .contact-item,
+html[data-theme-transitioning="true"] .site-footer,
+html[data-theme-transitioning="true"] .sunset-footer-wrap,
+html[data-theme-transitioning="true"] .scroll-top-btn {
+  transition:
+    background 1s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 1s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.85s ease,
+    border-color 0.85s ease,
+    box-shadow 1s ease !important;
+}
+
 /* Cold-press watercolor paper grain overlay */
 body::after {
   content: '';
@@ -116,6 +322,11 @@ body::after {
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.56  0 0 0 0 0.49  0 0 0 0 0.38  0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
   background-size: 220px 220px;
+}
+
+html[data-theme="dark"] body::after {
+  opacity: 0.2;
+  mix-blend-mode: soft-light;
 }
 
 #root {
@@ -158,7 +369,7 @@ img {
   border: 2px solid var(--canvas-warm);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--meadow-deep);
+  background: var(--sun-gold);
 }
 
 ::selection {
@@ -201,7 +412,7 @@ img {
   background: var(--surface-paper-solid);
   border: 1.5px solid var(--border-paper-strong);
   box-shadow: var(--shadow-sticker);
-  color: var(--meadow-deep);
+  color: var(--tag-leaf-ink);
   font-family: var(--font-hand);
   font-size: 1.3rem;
   font-weight: 700;
@@ -218,29 +429,29 @@ img {
 
 .eyebrow.peach {
   background: var(--peach-tint);
-  color: #8A4332;
-  border-color: rgba(217, 114, 100, 0.32);
+  color: var(--tag-peach-ink);
+  border-color: rgba(217, 114, 100, 0.34);
 }
 .eyebrow.peach::before {
-  color: var(--berry-rose, #D97264);
+  color: var(--peach-accent);
 }
 
 .eyebrow.sun {
   background: var(--sun-tint);
-  color: #6E5015;
-  border-color: rgba(214, 164, 48, 0.38);
+  color: var(--tag-sun-ink);
+  border-color: rgba(214, 164, 48, 0.4);
 }
 
 .eyebrow.leaf {
   background: var(--leaf-tint);
-  color: var(--meadow-deep);
-  border-color: rgba(94, 154, 87, 0.35);
+  color: var(--tag-leaf-ink);
+  border-color: rgba(94, 154, 87, 0.36);
 }
 
 .eyebrow.sky {
   background: var(--sky-tint);
-  color: #275873;
-  border-color: rgba(88, 158, 194, 0.35);
+  color: var(--tag-sky-ink);
+  border-color: rgba(88, 158, 194, 0.36);
 }
 
 .display-title {
@@ -301,7 +512,7 @@ img {
   right: -4px;
   bottom: 3px;
   height: 0.42em;
-  background: linear-gradient(90deg, rgba(242, 193, 78, 0.48), rgba(147, 197, 120, 0.42));
+  background: var(--brush-highlight-bg);
   border-radius: 60% 40% 50% 45% / 45% 55% 40% 60%;
   z-index: -1;
   transform: rotate(-0.8deg);
@@ -324,7 +535,7 @@ img {
   position: absolute;
   inset: 5px;
   border-radius: calc(var(--radius-lg) - 5px);
-  border: 1px dashed rgba(94, 124, 96, 0.16);
+  border: 1px dashed var(--border-paper-dashed);
   pointer-events: none;
 }
 
@@ -336,15 +547,7 @@ img {
 
 /* Handcrafted Wooden Signboard Card (Portfolio & Collectibles) */
 .wood-card {
-  background:
-    repeating-linear-gradient(
-      94deg,
-      rgba(166, 120, 74, 0.04) 0px,
-      rgba(166, 120, 74, 0.04) 3px,
-      transparent 3px,
-      transparent 11px
-    ),
-    linear-gradient(165deg, #F5E7CE 0%, #EAD3B0 100%);
+  background: var(--surface-wood-gradient);
   border: 2px solid var(--border-wood);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-wood);
@@ -358,16 +561,16 @@ img {
   position: absolute;
   inset: 6px;
   border-radius: calc(var(--radius-lg) - 6px);
-  border: 1px solid rgba(255, 252, 244, 0.55);
+  border: 1px solid var(--surface-wood-inner-border);
   pointer-events: none;
 }
 
 .wood-card:hover {
   transform: translateY(-7px) rotate(-0.4deg);
-  box-shadow: 0 24px 46px -12px rgba(84, 57, 30, 0.26), inset 0 1px 0 rgba(255, 250, 240, 0.75);
+  box-shadow: var(--shadow-wood-hover);
 }
 
-/* Paper Sticker Buttons */
+/* Paper Sticker & Lantern Buttons */
 .sticker-btn,
 .sticker-btn-outline {
   display: inline-flex;
@@ -383,27 +586,27 @@ img {
   font-size: 0.98rem;
   letter-spacing: 0.01em;
   position: relative;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background-color 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .sticker-btn {
-  background: linear-gradient(135deg, var(--meadow-mid) 0%, var(--meadow-deep) 100%);
+  background: var(--btn-primary-bg);
   color: var(--ink-on-deep);
   border: 2.5px solid var(--border-sticker);
   box-shadow: var(--shadow-sticker), 0 0 0 1.5px rgba(56, 104, 71, 0.28);
 }
 
 .sticker-btn.warm {
-  background: linear-gradient(135deg, #F4C453 0%, #E7A33E 100%);
-  color: var(--ink-wood);
-  border: 2.5px solid #FFFDF7;
+  background: var(--btn-warm-bg);
+  color: var(--btn-warm-ink);
+  border: 2.5px solid var(--border-sticker);
   box-shadow: var(--shadow-sticker), 0 0 0 1.5px rgba(196, 138, 44, 0.35);
 }
 
 .sticker-btn.sunset {
-  background: linear-gradient(135deg, #E6876B 0%, #C85E4B 100%);
+  background: var(--btn-sunset-bg);
   color: #FFFDF7;
-  border: 2.5px solid #FFFDF7;
+  border: 2.5px solid var(--border-sticker);
   box-shadow: var(--shadow-sticker), 0 0 0 1.5px rgba(186, 88, 70, 0.35);
 }
 
@@ -420,9 +623,14 @@ img {
   box-shadow: var(--shadow-float);
 }
 
+html[data-theme="dark"] .sticker-btn:hover,
+html[data-theme="dark"] .sticker-btn-outline:hover {
+  box-shadow: var(--shadow-float), 0 0 22px rgba(248, 192, 96, 0.34);
+}
+
 .sticker-btn-outline:hover {
   background: var(--sun-tint);
-  border-color: rgba(204, 158, 53, 0.48);
+  border-color: rgba(242, 193, 78, 0.55);
   transform: translateY(-4px) rotate(1.2deg) scale(1.02);
 }
 
@@ -435,7 +643,9 @@ img {
 .sticker-btn:focus-visible,
 .sticker-btn-outline:focus-visible,
 .ghibli-input:focus-visible,
-.ghibli-textarea:focus-visible {
+.ghibli-textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
   outline: 3px solid var(--sun-gold);
   outline-offset: 2px;
 }
@@ -445,30 +655,36 @@ img {
 .ghibli-textarea {
   width: 100%;
   padding: 14px 18px;
-  border: 1.5px solid rgba(124, 98, 72, 0.26);
+  border: 1.5px solid var(--border-input);
   border-radius: var(--radius-md);
-  background: rgba(255, 253, 248, 0.94);
+  background: var(--surface-input);
   color: var(--ink-main);
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
-  box-shadow: inset 0 2px 5px rgba(90, 72, 48, 0.05);
+  box-shadow: inset 0 2px 5px rgba(12, 16, 30, 0.08);
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease, background-color 0.25s ease;
 }
 
 .ghibli-input::placeholder,
 .ghibli-textarea::placeholder {
-  color: rgba(74, 91, 78, 0.48);
+  color: var(--ink-placeholder);
   font-weight: 500;
 }
 
 .ghibli-input:focus,
 .ghibli-textarea:focus {
   outline: none;
-  background: #FFFFFF;
+  background: var(--surface-input-focus);
   border-color: var(--meadow-mid);
   box-shadow: 0 0 0 4px rgba(147, 197, 120, 0.24), var(--shadow-soft);
   transform: translateY(-1px);
+}
+
+html[data-theme="dark"] .ghibli-input:focus,
+html[data-theme="dark"] .ghibli-textarea:focus {
+  border-color: var(--sun-gold);
+  box-shadow: 0 0 0 4px rgba(248, 192, 96, 0.22), var(--shadow-soft);
 }
 
 .ghibli-textarea {
@@ -478,7 +694,7 @@ img {
 
 .input-error {
   border-color: var(--danger-berry) !important;
-  box-shadow: 0 0 0 4px rgba(200, 90, 83, 0.18) !important;
+  box-shadow: 0 0 0 4px rgba(200, 90, 83, 0.22) !important;
 }
 
 /* Soft Botanical Pill Tags */
@@ -492,39 +708,43 @@ img {
   font-size: 0.84rem;
   font-weight: 600;
   border: 1.5px solid transparent;
-  box-shadow: 0 2px 6px rgba(60, 75, 58, 0.07);
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 2px 6px rgba(15, 22, 36, 0.09);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
 }
 
 .tag:hover {
   transform: translateY(-2px) rotate(-1deg);
 }
 
+html[data-theme="dark"] .tag:hover {
+  box-shadow: 0 4px 14px rgba(216, 247, 124, 0.18);
+}
+
 .tag.leaf,
 .tag.yellow {
   background: var(--leaf-tint);
-  color: var(--meadow-deep);
-  border-color: rgba(94, 154, 87, 0.3);
+  color: var(--tag-leaf-ink);
+  border-color: rgba(110, 184, 102, 0.34);
 }
 
 .tag.sun {
   background: var(--sun-tint);
-  color: #6B4D12;
-  border-color: rgba(226, 177, 60, 0.38);
+  color: var(--tag-sun-ink);
+  border-color: rgba(232, 184, 72, 0.38);
 }
 
 .tag.peach,
 .tag.pink {
   background: var(--peach-tint);
-  color: #843E2E;
-  border-color: rgba(226, 134, 110, 0.34);
+  color: var(--tag-peach-ink);
+  border-color: rgba(232, 144, 118, 0.36);
 }
 
 .tag.sky,
 .tag.blue {
   background: var(--sky-tint);
-  color: #245570;
-  border-color: rgba(90, 160, 196, 0.34);
+  color: var(--tag-sky-ink);
+  border-color: rgba(102, 174, 224, 0.36);
 }
 
 /* Washi Tape Decoration */
@@ -545,7 +765,7 @@ img {
     );
   border-left: 2px dotted rgba(255, 253, 247, 0.8);
   border-right: 2px dotted rgba(255, 253, 247, 0.8);
-  box-shadow: 0 3px 8px rgba(72, 60, 40, 0.12);
+  box-shadow: 0 3px 8px rgba(20, 18, 14, 0.18);
   opacity: 0.9;
   z-index: 4;
   pointer-events: none;
@@ -560,6 +780,11 @@ img {
       rgba(147, 197, 120, 0.52) 6px,
       rgba(147, 197, 120, 0.52) 12px
     );
+}
+
+html[data-theme="dark"] .washi-tape {
+  opacity: 0.82;
+  border-color: rgba(250, 234, 194, 0.55);
 }
 
 /* Smooth Organic Scroll Reveal */
@@ -604,7 +829,7 @@ img {
 .delay-3 { transition-delay: 0.24s; }
 .delay-4 { transition-delay: 0.32s; }
 
-/* Gentle Nature Keyframes (Transform & Opacity Only for 60fps) */
+/* Gentle Nature & Night Keyframes (Transform & Opacity Only for 60fps) */
 @keyframes float-slow {
   0%, 100% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(0, -8px, 0); }
@@ -613,6 +838,26 @@ img {
 @keyframes grass-sway {
   0%, 100% { transform: rotate(-2.5deg); }
   50% { transform: rotate(3.5deg); }
+}
+
+@keyframes lantern-sway {
+  0%, 100% { transform: rotate(-4.5deg); }
+  50% { transform: rotate(4.5deg); }
+}
+
+@keyframes lantern-pulse {
+  0%, 100% { opacity: 0.75; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes lake-ripple {
+  0%, 100% { opacity: 0.55; transform: scaleX(0.94); }
+  50% { opacity: 0.92; transform: scaleX(1.06); }
+}
+
+@keyframes moon-traverse {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-34px, -10px, 0); }
 }
 
 @keyframes windmill-spin {

@@ -8,6 +8,7 @@ import Loader from './components/Loader'
 import ScrollToTopButton from './components/ScrollToTopButton'
 import AmbientParticles from './components/AmbientParticles'
 import { SkyBackground, WatercolorCloud } from './components/GhibliScenery'
+import { useTheme } from './context/ThemeContext'
 import Home from './pages/Home'
 import About from './pages/About'
 import Portfolio from './pages/Portfolio'
@@ -24,6 +25,7 @@ function ScrollToTop() {
 
 function PageWrapper({ children, variant = 'day' }) {
   const shouldReduceMotion = useReducedMotion()
+  const { isDark } = useTheme()
 
   if (shouldReduceMotion) {
     return <div className="page-wrapper">{children}</div>
@@ -52,7 +54,7 @@ function PageWrapper({ children, variant = 'day' }) {
           zIndex: 50,
         }}
       >
-        <WatercolorCloud tint={variant} />
+        <WatercolorCloud tint={isDark ? 'night' : variant} />
       </motion.div>
       {children}
     </motion.div>

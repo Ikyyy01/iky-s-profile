@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
 import { NavLink, Link } from 'react-router-dom'
+import { motion, useReducedMotion } from 'framer-motion'
+import { useTheme } from '../context/ThemeContext'
 
 const styles = `
   .navbar-wrap {
@@ -15,17 +17,17 @@ const styles = `
     max-width: 1140px;
     margin: 0 auto;
     border-radius: 999px;
-    background: rgba(255, 253, 247, 0.82);
+    background: var(--surface-navbar);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(84, 110, 86, 0.2);
-    box-shadow: 0 8px 26px -6px rgba(52, 78, 56, 0.12);
-    transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    border: 1.5px solid var(--border-paper);
+    box-shadow: var(--shadow-soft);
+    transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
   }
   .navbar.scrolled {
-    background: rgba(255, 253, 247, 0.95);
-    border-color: rgba(84, 110, 86, 0.3);
-    box-shadow: 0 14px 34px -8px rgba(46, 72, 50, 0.18);
+    background: var(--surface-navbar-scrolled);
+    border-color: var(--border-paper-strong);
+    box-shadow: var(--shadow-float);
   }
   .nav-inner {
     padding: 10px 18px 10px 14px;
@@ -53,14 +55,17 @@ const styles = `
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: var(--sun-tint);
-    border: 1.5px solid rgba(196, 152, 52, 0.35);
+    background: #FFF8E7;
+    border: 1.5px solid rgba(214, 164, 52, 0.45);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    box-shadow: 0 3px 8px rgba(72, 60, 38, 0.1);
+    box-shadow: 0 3px 8px rgba(32, 26, 18, 0.14);
     flex-shrink: 0;
+  }
+  html[data-theme="dark"] .nav-logo-badge {
+    box-shadow: 0 0 14px rgba(248, 192, 96, 0.28);
   }
   .nav-logo-badge img {
     width: 28px;
@@ -74,8 +79,8 @@ const styles = `
     list-style: none;
     padding: 4px;
     border-radius: 999px;
-    background: rgba(243, 233, 210, 0.55);
-    border: 1px solid rgba(122, 104, 74, 0.14);
+    background: var(--surface-nav-pills);
+    border: 1px solid var(--border-paper);
   }
   .nav-links a {
     display: inline-flex;
@@ -91,19 +96,56 @@ const styles = `
   }
   .nav-links a:hover {
     color: var(--ink-main);
-    background: rgba(255, 253, 247, 0.8);
+    background: var(--surface-nav-hover);
     transform: translateY(-1px);
   }
   .nav-links a.active {
     background: var(--leaf-tint);
-    color: var(--meadow-deep);
-    box-shadow: 0 3px 10px rgba(66, 108, 64, 0.14);
+    color: var(--tag-leaf-ink);
+    box-shadow: 0 3px 10px rgba(42, 74, 48, 0.16);
+  }
+  html[data-theme="dark"] .nav-links a.active {
+    box-shadow: 0 0 14px rgba(158, 226, 140, 0.16);
   }
   .nav-actions {
     display: flex;
     align-items: center;
     gap: 10px;
   }
+
+  /* Celestial Sun <-> Moon Theme Toggle Button */
+  .theme-toggle-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #FFF8E3 0%, #FCE6A6 100%);
+    border: 1.5px solid rgba(206, 154, 46, 0.42);
+    color: #7A5310;
+    box-shadow: var(--shadow-sticker);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.5s ease, border-color 0.5s ease;
+    flex-shrink: 0;
+  }
+  html[data-theme="dark"] .theme-toggle-btn {
+    background: linear-gradient(145deg, #212C52 0%, #342E5C 100%);
+    border-color: rgba(248, 204, 114, 0.48);
+    color: #FBE5A2;
+    box-shadow: 0 6px 16px rgba(4, 7, 18, 0.6), 0 0 16px rgba(248, 198, 102, 0.26);
+  }
+  .theme-toggle-btn:hover {
+    transform: translateY(-2px) scale(1.06);
+  }
+  html[data-theme="dark"] .theme-toggle-btn:hover {
+    box-shadow: 0 8px 20px rgba(4, 7, 18, 0.7), 0 0 22px rgba(248, 198, 102, 0.42);
+  }
+  .theme-toggle-btn:active {
+    transform: scale(0.95);
+  }
+
   .nav-cta {
     min-height: 42px;
     padding: 8px 20px;
@@ -145,7 +187,7 @@ const styles = `
     margin: 10px auto 0;
     padding: 18px;
     border-radius: var(--radius-lg);
-    background: rgba(255, 253, 247, 0.97);
+    background: var(--surface-mobile-menu);
     backdrop-filter: blur(14px);
     border: 1.5px solid var(--border-paper-strong);
     box-shadow: var(--shadow-float);
@@ -176,15 +218,72 @@ const styles = `
   }
 `
 
+function SunMoonIcon({ isDark, reducedMotion }) {
+  return (
+    <motion.svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      initial={false}
+      animate={{ rotate: isDark ? 360 : 0 }}
+      transition={reducedMotion ? { duration: 0 } : { duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {isDark ? (
+        <motion.g
+          key="moon"
+          initial={reducedMotion ? false : { scale: 0.65, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={reducedMotion ? { duration: 0 } : { duration: 0.4, ease: 'easeOut' }}
+        >
+          <path
+            d="M20.2 14.4A8.2 8.2 0 0 1 9.6 3.8a8.3 8.3 0 1 0 10.6 10.6Z"
+            fill="#FBE5A2"
+            stroke="#F7C968"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="18.2" cy="5.6" r="1.2" fill="#D8F77C" />
+          <circle cx="14.8" cy="8.2" r="0.75" fill="#FFF8E3" />
+        </motion.g>
+      ) : (
+        <motion.g
+          key="sun"
+          initial={reducedMotion ? false : { scale: 0.65, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={reducedMotion ? { duration: 0 } : { duration: 0.4, ease: 'easeOut' }}
+        >
+          <circle cx="12" cy="12" r="4.6" fill="#F2B83B" stroke="#9A6812" strokeWidth="1.4" />
+          <g stroke="#9A6812" strokeWidth="1.7" strokeLinecap="round">
+            <line x1="12" y1="2.3" x2="12" y2="4.4" />
+            <line x1="12" y1="19.6" x2="12" y2="21.7" />
+            <line x1="2.3" y1="12" x2="4.4" y2="12" />
+            <line x1="19.6" y1="12" x2="21.7" y2="12" />
+            <line x1="5.1" y1="5.1" x2="6.6" y2="6.6" />
+            <line x1="17.4" y1="17.4" x2="18.9" y2="18.9" />
+            <line x1="18.9" y1="5.1" x2="17.4" y2="6.6" />
+            <line x1="6.6" y1="17.4" x2="5.1" y2="18.9" />
+          </g>
+        </motion.g>
+      )}
+    </motion.svg>
+  )
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const { isDark, toggleTheme } = useTheme()
+  const shouldReduceMotion = useReducedMotion()
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', fn, { passive: true })
     return () => window.removeEventListener('scroll', fn)
   }, [])
+
+  const toggleLabel = isDark ? 'Aktifkan mode siang' : 'Aktifkan mode malam'
 
   return (
     <>
@@ -205,8 +304,19 @@ export default function Navbar() {
               <li><NavLink to="/contact">Contact</NavLink></li>
             </ul>
             <div className="nav-actions">
+              <button
+                type="button"
+                className="theme-toggle-btn"
+                onClick={toggleTheme}
+                aria-label={toggleLabel}
+                aria-pressed={isDark}
+                title={toggleLabel}
+              >
+                <SunMoonIcon isDark={isDark} reducedMotion={shouldReduceMotion} />
+              </button>
               <a href="mailto:riskyjanuarlbs01@gmail.com" className="sticker-btn warm nav-cta">Let&apos;s Talk</a>
               <button
+                type="button"
                 className={`hamburger${menuOpen ? ' open' : ''}`}
                 onClick={() => setMenuOpen((current) => !current)}
                 aria-label="Toggle menu"

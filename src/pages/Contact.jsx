@@ -19,15 +19,15 @@ const css = `
   .info-card,
   .form-card {
     padding: 30px 28px;
-    background: rgba(255, 252, 244, 0.92);
+    background: var(--surface-contact-card);
   }
   .sunset-vignette {
     height: 136px;
     border-radius: 18px;
     overflow: hidden;
     margin-top: 18px;
-    border: 2px solid #FFFDF7;
-    box-shadow: 0 10px 24px rgba(132, 78, 52, 0.16);
+    border: 2px solid var(--frame-border);
+    box-shadow: 0 10px 24px rgba(18, 16, 26, 0.22);
     position: relative;
   }
   .contact-list {
@@ -38,14 +38,14 @@ const css = `
   .contact-item {
     padding: 14px 16px;
     border-radius: var(--radius-md);
-    background: linear-gradient(145deg, #FFFDF9 0%, #FBF0DF 100%);
-    border: 1.5px solid rgba(188, 128, 96, 0.24);
-    box-shadow: 0 4px 12px rgba(110, 74, 48, 0.06);
+    background: var(--surface-contact-item);
+    border: 1.5px solid var(--border-paper);
+    box-shadow: 0 4px 12px rgba(16, 18, 28, 0.08);
     transition: transform 0.25s ease, border-color 0.25s ease;
   }
   .contact-item:hover {
     transform: translateX(4px);
-    border-color: rgba(214, 124, 96, 0.45);
+    border-color: var(--border-paper-strong);
   }
   .contact-value {
     margin-top: 8px;
@@ -55,12 +55,12 @@ const css = `
   }
   .contact-value a {
     text-decoration: none;
-    border-bottom: 1.5px dashed rgba(184, 102, 76, 0.45);
+    border-bottom: 1.5px dashed rgba(214, 134, 102, 0.55);
     transition: color 0.2s ease, border-color 0.2s ease;
   }
   .contact-value a:hover {
-    color: #A84A35;
-    border-color: #A84A35;
+    color: var(--peach-accent);
+    border-color: var(--peach-accent);
   }
   .social-row {
     display: flex;
@@ -84,12 +84,12 @@ const css = `
       -45deg,
       #E58D73 0px,
       #E58D73 12px,
-      #FFFDF7 12px,
-      #FFFDF7 20px,
+      var(--surface-paper-solid) 12px,
+      var(--surface-paper-solid) 20px,
       #7BA888 20px,
       #7BA888 32px,
-      #FFFDF7 32px,
-      #FFFDF7 40px
+      var(--surface-paper-solid) 32px,
+      var(--surface-paper-solid) 40px
     );
     opacity: 0.85;
   }
@@ -104,7 +104,7 @@ const css = `
     font-family: var(--font-rounded);
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--ink-wood);
+    color: var(--ink-main);
   }
   .submit-btn {
     width: 100%;
@@ -121,9 +121,9 @@ const css = `
     margin-top: 10px;
     padding: 14px 18px;
     border-radius: var(--radius-md);
-    background: #FDEAE8;
-    border: 1.5px solid rgba(200, 90, 83, 0.45);
-    color: #8E302A;
+    background: var(--peach-tint);
+    border: 1.5px solid var(--danger-berry);
+    color: var(--tag-peach-ink);
     font-weight: 700;
   }
   .toast {
@@ -135,7 +135,7 @@ const css = `
     border-radius: var(--radius-pill);
     background: linear-gradient(135deg, #4E8B57, #366944);
     color: #FFFDF7;
-    border: 2px solid #FFFDF7;
+    border: 2px solid var(--border-sticker);
     box-shadow: var(--shadow-float);
     font-family: var(--font-rounded);
     font-weight: 600;
@@ -338,7 +338,16 @@ export default function Contact() {
               <span className={`tag ${index === 0 ? 'sun' : index === 1 ? 'peach' : 'leaf'}`}>
                 {index === 0 ? 'Timezone' : index === 1 ? 'Languages' : 'Status'}
               </span>
-              <div className="card-title" style={{ marginTop: 14, fontSize: '1.45rem' }}>{value}</div>
+              <div
+                className="card-title"
+                style={{
+                  marginTop: 14,
+                  fontSize: '1.45rem',
+                  color: index === 1 ? 'var(--ink-wood)' : 'var(--ink-main)',
+                }}
+              >
+                {value}
+              </div>
             </div>
           ))}
         </div>

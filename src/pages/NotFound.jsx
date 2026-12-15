@@ -23,7 +23,7 @@ export default function NotFound() {
           <h1 className="display-title" style={{ marginTop: 22, fontSize: '3.6rem', color: 'var(--ink-wood)' }}>
             LOST?
           </h1>
-          <p className="body-text" style={{ marginTop: 14, fontWeight: 600, color: 'rgba(62, 42, 27, 0.85)' }}>
+          <p className="body-text" style={{ marginTop: 14, fontWeight: 600, color: 'var(--ink-wood-soft)' }}>
             The page you are looking for doesn&apos;t exist or was moved.
           </p>
           <div style={{ marginTop: 28 }}>

@@ -35,7 +35,7 @@ const css = `
   .stat-box {
     padding: 18px 20px;
     text-align: left;
-    background: rgba(255, 253, 247, 0.86);
+    background: var(--surface-stat-box);
   }
   .stat-number {
     font-family: var(--font-display);
@@ -53,8 +53,11 @@ const css = `
   }
   .hero-portrait-card {
     padding: 24px 24px 26px;
-    background: linear-gradient(165deg, #FFFDF8 0%, #F7EED8 100%);
+    background: var(--surface-portrait-gradient);
     transform: rotate(1.4deg);
+  }
+  html[data-theme="dark"] .hero-portrait-card {
+    box-shadow: var(--shadow-polaroid);
   }
   .hero-portrait-card:hover {
     transform: translateY(-6px) rotate(0.3deg);
@@ -71,14 +74,14 @@ const css = `
     font-family: var(--font-hand);
     font-size: 1.25rem;
     font-weight: 700;
-    color: #6B4D14;
+    color: var(--tag-sun-ink);
     box-shadow: var(--shadow-sticker);
   }
   .hero-photo {
     overflow: hidden;
     border-radius: 20px;
-    border: 4px solid #FFFDF7;
-    box-shadow: 0 10px 26px rgba(62, 74, 54, 0.14);
+    border: 4px solid var(--frame-border);
+    box-shadow: 0 10px 26px rgba(18, 24, 38, 0.18);
     position: relative;
     aspect-ratio: 4 / 4.6;
   }
@@ -104,8 +107,8 @@ const css = `
     align-items: center;
     justify-content: center;
     margin-bottom: 18px;
-    border: 1.5px solid rgba(84, 112, 82, 0.2);
-    box-shadow: 0 6px 14px rgba(64, 84, 62, 0.08);
+    border: 1.5px solid var(--border-paper-strong);
+    box-shadow: 0 6px 14px rgba(24, 32, 48, 0.1);
   }
   .work-card {
     overflow: hidden;
@@ -118,7 +121,7 @@ const css = `
     border-radius: 18px;
     overflow: hidden;
     position: relative;
-    border: 2px solid rgba(255, 253, 247, 0.85);
+    border: 2px solid var(--frame-border);
     box-shadow: inset 0 0 0 1px rgba(96, 76, 50, 0.12);
     display: flex;
     align-items: center;
@@ -139,7 +142,7 @@ const css = `
     right: 12px;
     padding: 6px 12px;
     border-radius: 999px;
-    background: rgba(255, 253, 247, 0.92);
+    background: var(--surface-paper-solid);
     border: 1.5px solid var(--border-wood);
     font-size: 1.2rem;
     box-shadow: var(--shadow-sticker);
@@ -147,8 +150,7 @@ const css = `
   .cta-box {
     padding: 44px 40px;
     overflow: hidden;
-    background:
-      linear-gradient(125deg, rgba(255, 253, 246, 0.94) 0%, rgba(248, 238, 212, 0.88) 58%, rgba(226, 240, 213, 0.85) 100%);
+    background: var(--surface-cta-home);
   }
   .cta-painting-bg {
     position: absolute;
@@ -156,7 +158,7 @@ const css = `
     background-image: url('/illustrations/meadow-hero.jpg');
     background-size: cover;
     background-position: center 55%;
-    opacity: 0.22;
+    opacity: var(--cta-painting-opacity);
     pointer-events: none;
     z-index: 0;
   }
@@ -221,19 +223,19 @@ const services = [
   {
     title: 'Frontend',
     desc: 'Fast, clear interfaces with a stronger visual identity and polished user experience.',
-    tint: 'linear-gradient(165deg, rgba(255, 253, 247, 0.95) 0%, rgba(253, 240, 196, 0.72) 100%)',
+    tint: 'var(--surface-card-tint-sun)',
     iconBg: 'var(--sun-tint)',
   },
   {
     title: 'Backend',
     desc: 'Reliable APIs, business logic, and clean system architecture for real-world products.',
-    tint: 'linear-gradient(165deg, rgba(255, 253, 247, 0.95) 0%, rgba(252, 228, 218, 0.72) 100%)',
+    tint: 'var(--surface-card-tint-peach)',
     iconBg: 'var(--peach-tint)',
   },
   {
     title: 'Portfolio Site',
     desc: 'Bold personal or business websites that feel memorable, expressive, and high-impact.',
-    tint: 'linear-gradient(165deg, rgba(255, 253, 247, 0.95) 0%, rgba(220, 239, 248, 0.75) 100%)',
+    tint: 'var(--surface-card-tint-sky)',
     iconBg: 'var(--sky-tint)',
   },
 ]
@@ -331,7 +333,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Layered Rolling Green Hills, Windmill Cottage & Swaying Wildflower Grass */}
+      {/* Layered Rolling Hills, Moonlit Lake, Lantern Post, Windmill Cottage & Swaying Grass */}
       <MeadowHorizon variant="day" showWindmill={true} fadeToCanvas={true} />
 
       <section className="page-section">
@@ -381,7 +383,7 @@ export default function Home() {
                 </div>
                 <div className="work-body">
                   <h3 className="card-title" style={{ color: 'var(--ink-wood)' }}>{work.title}</h3>
-                  <p className="body-text" style={{ marginTop: 10, color: 'rgba(62, 42, 27, 0.82)', flex: 1 }}>{work.desc}</p>
+                  <p className="body-text" style={{ marginTop: 10, color: 'var(--ink-wood-soft)', flex: 1 }}>{work.desc}</p>
                   <div className="hero-tags" style={{ marginTop: 16 }}>
                     {work.tags.map((tag, tagIndex) => (
                       <span

@@ -25,37 +25,34 @@ const css = `
     gap: 22px;
   }
 
-  /* Polaroid / Atelier Painting Frame */
+  /* Polaroid / Atelier Painting Frame (with warm lantern glow in Night Mode) */
   .polaroid-frame {
-    background: linear-gradient(180deg, #FFFDF9 0%, #F9F1DF 100%);
+    background: var(--surface-polaroid-gradient);
     padding: 20px 20px 28px;
     border-radius: 22px;
-    border: 1.5px solid rgba(124, 102, 72, 0.28);
-    box-shadow:
-      0 22px 46px -12px rgba(56, 74, 52, 0.2),
-      0 6px 16px rgba(98, 76, 46, 0.1),
-      inset 0 0 0 6px rgba(255, 253, 248, 0.7);
+    border: 1.5px solid var(--border-paper-strong);
+    box-shadow: var(--shadow-polaroid);
     position: relative;
     transform: rotate(2deg);
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
   }
   .polaroid-frame:hover {
     transform: translateY(-6px) rotate(0.4deg);
-    box-shadow: 0 28px 54px -12px rgba(56, 74, 52, 0.26);
+    box-shadow: var(--shadow-polaroid-hover);
   }
   .polaroid-canvas {
     border-radius: 14px;
     aspect-ratio: 4 / 4.8;
     overflow: hidden;
     position: relative;
-    border: 2px solid rgba(126, 104, 76, 0.22);
-    box-shadow: inset 0 2px 10px rgba(45, 38, 26, 0.12);
+    border: 2px solid var(--frame-border);
+    box-shadow: inset 0 2px 10px rgba(24, 20, 14, 0.16);
   }
   .polaroid-canvas::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 35%, transparent 58%, rgba(246, 225, 184, 0.22) 100%);
+    background: radial-gradient(circle at 50% 35%, transparent 58%, rgba(246, 208, 138, 0.18) 100%);
     pointer-events: none;
   }
   .polaroid-caption {
@@ -80,7 +77,7 @@ const css = `
     height: 158px;
     border-radius: 16px;
     overflow: hidden;
-    border: 2px solid #FFFDF7;
+    border: 2px solid var(--frame-border);
     box-shadow: var(--shadow-soft);
   }
 
@@ -107,9 +104,9 @@ const css = `
     gap: 10px;
     padding: 10px 12px;
     border-radius: 16px;
-    background: linear-gradient(160deg, #FFFDF8 0%, #F7EDD7 100%);
-    border: 1.5px solid rgba(138, 98, 58, 0.28);
-    box-shadow: 0 4px 10px rgba(84, 58, 30, 0.09), inset 0 1px 0 #FFFFFF;
+    background: var(--surface-charm-gradient);
+    border: 1.5px solid var(--border-wood);
+    box-shadow: 0 4px 10px rgba(18, 14, 10, 0.12), inset 0 1px 0 var(--surface-wood-inner-border);
     font-family: var(--font-rounded);
     font-size: 0.9rem;
     font-weight: 600;
@@ -118,14 +115,14 @@ const css = `
   }
   .collectible-charm:hover {
     transform: translateY(-5px) rotate(-1.8deg) scale(1.03);
-    background: #FFFDF9;
-    box-shadow: 0 12px 22px -6px rgba(84, 58, 30, 0.2), 0 0 0 2px rgba(242, 193, 78, 0.45);
+    background: var(--surface-charm-hover);
+    box-shadow: 0 12px 22px -6px rgba(18, 14, 10, 0.28), 0 0 0 2px rgba(247, 201, 104, 0.48), 0 0 18px rgba(248, 192, 96, 0.24);
   }
   .charm-medallion {
     width: 34px;
     height: 34px;
     border-radius: 12px;
-    background: rgba(243, 231, 204, 0.65);
+    background: var(--surface-charm-medallion);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -145,7 +142,7 @@ const css = `
     justify-content: center;
     margin-bottom: 16px;
     font-size: 1.25rem;
-    border: 1.5px solid rgba(84, 112, 82, 0.22);
+    border: 1.5px solid var(--border-paper-strong);
   }
 
   @media (max-width: 980px) {

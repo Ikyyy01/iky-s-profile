@@ -9,8 +9,8 @@ const styles = `
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: linear-gradient(145deg, #FFFDF7 0%, #F7E8C3 100%);
-    border: 2px solid rgba(94, 154, 87, 0.38);
+    background: var(--surface-scroll-btn);
+    border: 2px solid var(--border-paper-strong);
     box-shadow: var(--shadow-float);
     color: var(--meadow-deep);
     display: flex;
@@ -30,8 +30,9 @@ const styles = `
   }
   .scroll-top-btn:hover {
     transform: translateY(-5px) rotate(-4deg) scale(1.06);
-    background: linear-gradient(145deg, #FCE9AC 0%, #F4C553 100%);
-    color: var(--ink-wood);
+    background: var(--btn-warm-bg);
+    color: var(--btn-warm-ink);
+    box-shadow: var(--shadow-float), 0 0 22px rgba(248, 192, 96, 0.36);
   }
   .scroll-top-btn:active {
     transform: translateY(0) scale(0.96);
@@ -65,6 +66,7 @@ export default function ScrollToTopButton() {
     <>
       <style>{styles}</style>
       <button
+        type="button"
         className={`scroll-top-btn${visible ? ' visible' : ''}`}
         onClick={scrollToTop}
         aria-label="Scroll to top"

@@ -15,12 +15,25 @@ const styles = `
     );
     overflow: hidden;
   }
+  html[data-theme="dark"] .sunset-footer-wrap {
+    background: linear-gradient(
+      180deg,
+      rgba(22, 30, 53, 0) 0%,
+      rgba(36, 44, 78, 0.45) 30%,
+      rgba(56, 48, 82, 0.55) 56%,
+      #122130 78%,
+      #0B1520 100%
+    );
+  }
   .site-footer {
     background: linear-gradient(180deg, #354F3E 0%, #22352A 100%);
     color: #FAF3E3;
     padding: 20px 24px 40px;
     position: relative;
     z-index: 3;
+  }
+  html[data-theme="dark"] .site-footer {
+    background: linear-gradient(180deg, #122130 0%, #0B141E 100%);
   }
   .footer-shell {
     max-width: 1160px;
@@ -35,6 +48,11 @@ const styles = `
     align-items: center;
     gap: 20px;
     flex-wrap: wrap;
+  }
+  html[data-theme="dark"] .footer-shell {
+    background: rgba(26, 38, 64, 0.55);
+    border-color: rgba(248, 202, 110, 0.26);
+    box-shadow: 0 18px 40px rgba(4, 8, 16, 0.55), 0 0 26px -6px rgba(248, 192, 96, 0.14);
   }
   .footer-brand {
     display: flex;
@@ -69,7 +87,7 @@ const styles = `
   .footer-copy {
     margin-top: 4px;
     font-size: 0.94rem;
-    color: rgba(250, 243, 227, 0.8);
+    color: rgba(250, 243, 227, 0.82);
   }
   .footer-links {
     display: flex;
@@ -92,19 +110,34 @@ const styles = `
   }
   .footer-social-btn:hover {
     transform: translateY(-4px) rotate(-1.5deg) scale(1.03);
-    box-shadow: 0 12px 24px rgba(15, 25, 19, 0.35), 0 0 16px rgba(252, 222, 134, 0.35);
+    box-shadow: 0 12px 24px rgba(15, 25, 19, 0.35), 0 0 18px rgba(252, 222, 134, 0.42);
   }
   .footer-social-btn.sun {
-    background: var(--sun-tint);
+    background: #FDF0C4;
     color: #4D3710;
   }
   .footer-social-btn.sky {
-    background: var(--sky-tint);
+    background: #DCEFF8;
     color: #1F4D66;
   }
   .footer-social-btn.peach {
-    background: var(--peach-tint);
+    background: #FCE4DA;
     color: #743425;
+  }
+  html[data-theme="dark"] .footer-social-btn {
+    border-color: rgba(252, 224, 162, 0.55);
+  }
+  html[data-theme="dark"] .footer-social-btn.sun {
+    background: rgba(248, 196, 94, 0.22);
+    color: #FDE7A8;
+  }
+  html[data-theme="dark"] .footer-social-btn.sky {
+    background: rgba(126, 190, 246, 0.22);
+    color: #D2EAFF;
+  }
+  html[data-theme="dark"] .footer-social-btn.peach {
+    background: rgba(242, 162, 134, 0.22);
+    color: #FDD8CC;
   }
   @media (max-width: 700px) {
     .site-footer {
