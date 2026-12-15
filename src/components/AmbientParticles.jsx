@@ -27,11 +27,10 @@ export default function AmbientParticles({ mode = 'day' }) {
           : 26
         : isMobile || lowPower
           ? 10
-          : 22
+          : 20
 
     const createParticle = (initial = false) => {
       if (effectiveMode === 'night') {
-        // Enchanted Ghibli yellow-green & warm-amber fireflies (kunang-kunang)
         const isLime = Math.random() > 0.24
         return {
           kind: 'firefly',
@@ -39,7 +38,7 @@ export default function AmbientParticles({ mode = 'day' }) {
           y: initial ? Math.random() * height : height * (0.35 + Math.random() * 0.68),
           vx: (Math.random() - 0.5) * 0.36,
           vy: -(0.12 + Math.random() * 0.32),
-          size: 2.1 + Math.random() * 2.9,
+          size: 2.1 + Math.random() * 2.8,
           phase: Math.random() * Math.PI * 2,
           wanderPhase: Math.random() * Math.PI * 2,
           pulseSpeed: 0.016 + Math.random() * 0.024,
@@ -55,7 +54,7 @@ export default function AmbientParticles({ mode = 'day' }) {
           y: initial ? Math.random() * height : height + 20,
           vx: (Math.random() - 0.5) * 0.38,
           vy: -(0.22 + Math.random() * 0.42),
-          size: 2.2 + Math.random() * 3.2,
+          size: 2.2 + Math.random() * 3.1,
           phase: Math.random() * Math.PI * 2,
           wanderPhase: Math.random() * Math.PI * 2,
           pulseSpeed: 0.018 + Math.random() * 0.022,
@@ -64,7 +63,6 @@ export default function AmbientParticles({ mode = 'day' }) {
         }
       }
 
-      // Daytime floating leaves, blossom petals & sun-motes
       const roll = Math.random()
       const kind = roll < 0.45 ? 'leaf' : roll < 0.75 ? 'petal' : 'mote'
       return {
@@ -73,23 +71,24 @@ export default function AmbientParticles({ mode = 'day' }) {
         y: initial ? Math.random() * height : -24,
         vx: 0.25 + Math.random() * 0.45,
         vy: kind === 'mote' ? -0.18 - Math.random() * 0.2 : 0.35 + Math.random() * 0.55,
-        size: kind === 'mote' ? 2 + Math.random() * 2.2 : 5.5 + Math.random() * 5,
+        size: kind === 'mote' ? 2 + Math.random() * 2.2 : 5.5 + Math.random() * 4.8,
         angle: Math.random() * Math.PI * 2,
         spin: (Math.random() - 0.5) * 0.018,
         swayPhase: Math.random() * Math.PI * 2,
         swaySpeed: 0.012 + Math.random() * 0.014,
-        opacity: kind === 'mote' ? 0.55 : 0.48 + Math.random() * 0.28,
+        opacity: kind === 'mote' ? 0.5 : 0.44 + Math.random() * 0.24,
       }
     }
 
     const particles = Array.from({ length: count }, () => createParticle(true))
+    const burstParticles = []
 
-    const drawLeaf = (p) => {
+    const drawLeaf = (p, alphaOverride) => {
       ctx.save()
       ctx.translate(p.x, p.y)
       ctx.rotate(p.angle)
-      ctx.globalAlpha = p.opacity
-      ctx.fillStyle = p.kind === 'leaf' ? '#85BC6E' : '#F8C7B8'
+      ctx.globalAlpha = alphaOverride ?? p.opacity
+      ctx.fillStyle = p.color || (p.kind === 'leaf' ? '#85BC6E' : '#F8C7B8')
       ctx.beginPath()
       ctx.moveTo(0, -p.size)
       ctx.quadraticCurveTo(p.size * 0.85, 0, 0, p.size)
@@ -119,6 +118,59 @@ export default function AmbientParticles({ mode = 'day' }) {
       ctx.restore()
     }
 
+    // Easter Egg #1: Windmill Gust -> Burst of Fluttering Blossom Petals & Leaves
+    const handleGust = (e) => {
+      if (reducedMotion) return
+      const originX = e.detail?.x ?? width * 0.82
+      const originY = e.detail?.y ?? height * 0.65
+      const palette = isDark
+        ? ['#C5F2A4', '#FCE694', '#C8E4FF', '#F8C7B8']
+        : ['#93C978', '#F9C4B4', '#FCE28B', '#FFFDF5']
+
+      for (let i = 0; i < 22; i++) {
+        burstParticles.push({
+          burstType: 'petal',
+          x: originX + (Math.random() - 0.5) * 34,
+          y: originY + (Math.random() - 0.5) * 34,
+          vx: -(2.4 + Math.random() * 4.4),
+          vy: -(1.6 + Math.random() * 2.8) + Math.random() * 1.4,
+          size: 5 + Math.random() * 5.5,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.14,
+          sway: Math.random() * Math.PI * 2,
+          life: 0,
+          maxLife: 115 + Math.floor(Math.random() * 45),
+          color: palette[i % palette.length],
+        })
+      }
+    }
+
+    // Easter Egg #2: Lantern Tap -> Swarm of Glowing Bioluminescent Fireflies
+    const handleLanternBurst = (e) => {
+      if (reducedMotion) return
+      const originX = e.detail?.x ?? width * 0.22
+      const originY = e.detail?.y ?? height * 0.72
+
+      for (let i = 0; i < 18; i++) {
+        const angle = Math.random() * Math.PI * 2
+        const speed = 0.8 + Math.random() * 2.1
+        const isLime = i % 3 !== 0
+        burstParticles.push({
+          burstType: 'firefly',
+          x: originX + (Math.random() - 0.5) * 16,
+          y: originY + (Math.random() - 0.5) * 16,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.15,
+          size: 2.3 + Math.random() * 2.6,
+          phase: Math.random() * Math.PI * 2,
+          life: 0,
+          maxLife: 130 + Math.floor(Math.random() * 55),
+          hue: isLime ? '208, 247, 114' : '255, 212, 102',
+          core: isLime ? '#F7FFE0' : '#FFF8DF',
+        })
+      }
+    }
+
     if (reducedMotion) {
       ctx.clearRect(0, 0, width, height)
       if (effectiveMode === 'night') {
@@ -137,6 +189,7 @@ export default function AmbientParticles({ mode = 'day' }) {
 
       ctx.clearRect(0, 0, width, height)
 
+      // Ambient background particles
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i]
 
@@ -156,7 +209,7 @@ export default function AmbientParticles({ mode = 'day' }) {
           p.swayPhase += p.swaySpeed
           p.x += Math.sin(p.swayPhase) * 0.28
           p.y += p.vy
-          const alpha = 0.25 + ((Math.sin(p.swayPhase) + 1) / 2) * 0.45
+          const alpha = 0.25 + ((Math.sin(p.swayPhase) + 1) / 2) * 0.42
 
           ctx.fillStyle = `rgba(249, 220, 132, ${alpha})`
           ctx.beginPath()
@@ -182,6 +235,36 @@ export default function AmbientParticles({ mode = 'day' }) {
         }
       }
 
+      // Interactive Easter Egg burst particles
+      for (let j = burstParticles.length - 1; j >= 0; j--) {
+        const bp = burstParticles[j]
+        bp.life += 1
+        const progress = bp.life / bp.maxLife
+        const fade = progress < 0.7 ? 1 : 1 - (progress - 0.7) / 0.3
+
+        if (bp.burstType === 'petal') {
+          bp.sway += 0.06
+          bp.vx *= 0.992
+          bp.vy += 0.022
+          bp.x += bp.vx + Math.sin(bp.sway) * 0.7
+          bp.y += bp.vy
+          bp.angle += bp.spin
+          drawLeaf(bp, Math.max(0, fade * 0.92))
+        } else {
+          bp.phase += 0.08
+          bp.vx *= 0.985
+          bp.vy = bp.vy * 0.985 - 0.015
+          bp.x += bp.vx + Math.sin(bp.phase * 0.6) * 0.55
+          bp.y += bp.vy
+          const pulse = 0.45 + ((Math.sin(bp.phase) + 1) / 2) * 0.55
+          drawFirefly(bp, Math.max(0, fade * pulse))
+        }
+
+        if (bp.life >= bp.maxLife) {
+          burstParticles.splice(j, 1)
+        }
+      }
+
       rafId = requestAnimationFrame(render)
     }
 
@@ -202,11 +285,15 @@ export default function AmbientParticles({ mode = 'day' }) {
     }
 
     window.addEventListener('resize', handleResize, { passive: true })
+    window.addEventListener('ghibli:gust', handleGust)
+    window.addEventListener('ghibli:lantern-burst', handleLanternBurst)
     document.addEventListener('visibilitychange', handleVisibility)
     rafId = requestAnimationFrame(render)
 
     return () => {
       window.removeEventListener('resize', handleResize)
+      window.removeEventListener('ghibli:gust', handleGust)
+      window.removeEventListener('ghibli:lantern-burst', handleLanternBurst)
       document.removeEventListener('visibilitychange', handleVisibility)
       if (rafId) cancelAnimationFrame(rafId)
     }
@@ -222,7 +309,7 @@ export default function AmbientParticles({ mode = 'day' }) {
         width: '100%',
         height: '100%',
         pointerEvents: 'none',
-        zIndex: 1,
+        zIndex: 4,
       }}
     />
   )

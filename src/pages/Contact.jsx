@@ -22,13 +22,30 @@ const css = `
     background: var(--surface-contact-card);
   }
   .sunset-vignette {
-    height: 136px;
+    height: 188px;
     border-radius: 18px;
     overflow: hidden;
     margin-top: 18px;
-    border: 2px solid var(--frame-border);
-    box-shadow: 0 10px 24px rgba(18, 16, 26, 0.22);
+    border: 3px solid var(--frame-border);
+    box-shadow: 0 12px 26px rgba(18, 16, 26, 0.24);
     position: relative;
+  }
+  .info-card:hover .sunset-vignette img {
+    transform: scale(1.04);
+  }
+  .sunset-vignette-caption {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--surface-paper);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-paper-strong);
+    font-family: var(--font-hand);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink-main);
   }
   .contact-list {
     display: grid;
@@ -222,7 +239,7 @@ export default function Contact() {
             style={{ marginTop: 20 }}
           />
           <p className="body-text muted reveal delay-2" style={{ marginTop: 20 }}>
-            The form and contact blocks are chunky, bordered, and clear to match the visual system.
+            Have a product idea, freelance inquiry, or collaboration in mind? Drop a note below or reach out directly — I usually reply within 24 hours.
           </p>
         </div>
       </section>
@@ -233,6 +250,7 @@ export default function Contact() {
             <div className="eyebrow sun">Reach Out</div>
             <div className="sunset-vignette" aria-hidden="true">
               <SafeImage src="/illustrations/sunset-valley.jpg" alt="" loading="lazy" />
+              <span className="sunset-vignette-caption">✦ Golden Hour · Indonesia</span>
             </div>
             <div className="contact-list">
               {contacts.map((item) => (

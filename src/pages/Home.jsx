@@ -1,7 +1,11 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useReveal } from '../hooks/useReveal'
 import SafeImage from '../components/SafeImage'
+import TiltCard from '../components/TiltCard'
+import ProjectModal from '../components/ProjectModal'
+import { PROJECTS_DATA } from '../data/projectsData'
 import { AnimatedHeroTitle, BotanicalSprig, MeadowHorizon } from '../components/GhibliScenery'
 
 const css = `
@@ -54,13 +58,9 @@ const css = `
   .hero-portrait-card {
     padding: 24px 24px 26px;
     background: var(--surface-portrait-gradient);
-    transform: rotate(1.4deg);
   }
   html[data-theme="dark"] .hero-portrait-card {
     box-shadow: var(--shadow-polaroid);
-  }
-  .hero-portrait-card:hover {
-    transform: translateY(-6px) rotate(0.3deg);
   }
   .portrait-sticker {
     display: inline-flex;
@@ -114,6 +114,7 @@ const css = `
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    cursor: pointer;
   }
   .work-thumb {
     height: 208px;
@@ -147,8 +148,26 @@ const css = `
     font-size: 1.2rem;
     box-shadow: var(--shadow-sticker);
   }
+  .work-journal-hint {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-hand);
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--ink-wood);
+    opacity: 0.88;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  .work-card:hover .work-journal-hint {
+    transform: translateX(4px);
+    opacity: 1;
+  }
+
+  /* CTA Scenic Postcard Frame Layout */
   .cta-box {
-    padding: 44px 40px;
+    padding: 40px;
     overflow: hidden;
     background: var(--surface-cta-home);
   }
@@ -162,24 +181,58 @@ const css = `
     pointer-events: none;
     z-index: 0;
   }
-  .cta-content {
+  .cta-split {
     position: relative;
     z-index: 2;
-    max-width: 680px;
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 32px;
+    align-items: center;
   }
+  .cta-scenic-window {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10.5;
+    border: 4px solid var(--frame-border);
+    box-shadow: var(--shadow-float);
+    transform: rotate(1.5deg);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cta-scenic-window:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+  .cta-scenic-caption {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--surface-paper);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-paper-strong);
+    font-family: var(--font-hand);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink-main);
+  }
+
   @media (max-width: 980px) {
     .home-grid,
     .services-grid,
-    .works-grid {
+    .works-grid,
+    .cta-split {
       grid-template-columns: 1fr;
     }
     .hero-portrait-card {
-      transform: none;
       max-width: 480px;
       margin: 0 auto;
     }
     .cta-box {
       padding: 32px 24px;
+    }
+    .cta-scenic-window {
+      transform: none;
     }
   }
   @media (max-width: 560px) {
@@ -240,34 +293,10 @@ const services = [
   },
 ]
 
-const works = [
-  {
-    title: 'Catering Family Jakarta',
-    desc: 'A fullstack catering management application for menus, orders, customers, and admin operations.',
-    image: '/photo/catering.png',
-    emoji: '🍽️',
-    tags: ['Laravel', 'Vue', 'MySQL'],
-  },
-  {
-    title: 'Undercover Party Game',
-    desc: 'An interactive browser-based multiplayer party game built for lightweight and playful sessions.',
-    image: '/photo/undercover.png',
-    emoji: '🕵️',
-    tags: ['React', 'TypeScript', 'CSS'],
-  },
-  {
-    title: 'Next Project',
-    desc: 'A new project currently in planning and development.',
-    image: null,
-    fallbackArt: '/illustrations/workshop-desk.jpg',
-    emoji: '🚧',
-    tags: ['In Progress'],
-  },
-]
-
 export default function Home() {
   useReveal()
   const shouldReduceMotion = useReducedMotion()
+  const [selectedProject, setSelectedProject] = useState(null)
 
   return (
     <div>
@@ -312,28 +341,30 @@ export default function Home() {
           </div>
 
           <motion.div
-            className="hero-portrait-card ghibli-card reveal-right"
             animate={shouldReduceMotion ? undefined : { y: [0, -7, 0] }}
             transition={shouldReduceMotion ? undefined : { duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="reveal-right"
           >
-            <div className="washi-tape" />
-            <BotanicalSprig style={{ position: 'absolute', top: 10, right: 12 }} />
-            <div className="portrait-sticker">✦ Fullstack Builder</div>
-            <div className="hero-photo">
-              <SafeImage src="/photo/Gemini_Generated_Image_9pq8wq9pq8wq9pq8.png" alt="Risky Januar" />
-            </div>
-            <div style={{ marginTop: 18, position: 'relative' }}>
-              <span className="tag leaf">Fullstack Developer</span>
-              <p className="body-text" style={{ marginTop: 12, fontWeight: 600, color: 'var(--ink-main)', fontSize: '0.98rem' }}>
-                Building sharp interfaces, reliable APIs, and systems ready for practical use.
-              </p>
-              <BotanicalSprig flip style={{ position: 'absolute', bottom: -8, right: -6, opacity: 0.85 }} />
-            </div>
+            <TiltCard className="hero-portrait-card ghibli-card" maxTilt={5.5} baseRotate={1.4}>
+              <div className="washi-tape" />
+              <BotanicalSprig style={{ position: 'absolute', top: 10, right: 12 }} />
+              <div className="portrait-sticker">✦ Fullstack Builder</div>
+              <div className="hero-photo">
+                <SafeImage src="/photo/Gemini_Generated_Image_9pq8wq9pq8wq9pq8.png" alt="Risky Januar" />
+              </div>
+              <div style={{ marginTop: 18, position: 'relative' }}>
+                <span className="tag leaf">Fullstack Developer</span>
+                <p className="body-text" style={{ marginTop: 12, fontWeight: 600, color: 'var(--ink-main)', fontSize: '0.98rem' }}>
+                  Building sharp interfaces, reliable APIs, and systems ready for practical use.
+                </p>
+                <BotanicalSprig flip style={{ position: 'absolute', bottom: -8, right: -6, opacity: 0.85 }} />
+              </div>
+            </TiltCard>
           </motion.div>
         </div>
       </section>
 
-      {/* Layered Rolling Hills, Moonlit Lake, Lantern Post, Windmill Cottage & Swaying Grass */}
+      {/* Interactive Meadow Horizon: Click the Windmill or Lantern for Easter Eggs! */}
       <MeadowHorizon variant="day" showWindmill={true} fadeToCanvas={true} />
 
       <section className="page-section">
@@ -342,17 +373,18 @@ export default function Home() {
           <h2 className="section-title reveal delay-1" style={{ marginTop: 16 }}>What I can help you build</h2>
           <div className="services-grid">
             {services.map((service, index) => (
-              <div
+              <TiltCard
                 key={service.title}
                 className={`ghibli-card service-card reveal delay-${index + 1}`}
                 style={{ background: service.tint }}
+                maxTilt={4.5}
               >
                 <div className="service-icon-wrap" style={{ background: service.iconBg }}>
                   <ServiceIllustration index={index} />
                 </div>
                 <h3 className="card-title">{service.title}</h3>
                 <p className="body-text" style={{ marginTop: 12 }}>{service.desc}</p>
-              </div>
+              </TiltCard>
             ))}
           </div>
         </div>
@@ -369,8 +401,22 @@ export default function Home() {
           </div>
 
           <div className="works-grid">
-            {works.map((work, index) => (
-              <div key={work.title} className={`wood-card work-card reveal delay-${index + 1}`}>
+            {PROJECTS_DATA.map((work, index) => (
+              <TiltCard
+                key={work.id}
+                className={`wood-card work-card reveal delay-${index + 1}`}
+                maxTilt={5}
+                role="button"
+                tabIndex={0}
+                aria-label={`Open build journal for ${work.title}`}
+                onClick={() => setSelectedProject(work)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    setSelectedProject(work)
+                  }
+                }}
+              >
                 <div className="work-thumb">
                   {work.image ? (
                     <SafeImage src={work.image} alt={work.title} loading="lazy" />
@@ -383,9 +429,11 @@ export default function Home() {
                 </div>
                 <div className="work-body">
                   <h3 className="card-title" style={{ color: 'var(--ink-wood)' }}>{work.title}</h3>
-                  <p className="body-text" style={{ marginTop: 10, color: 'var(--ink-wood-soft)', flex: 1 }}>{work.desc}</p>
+                  <p className="body-text" style={{ marginTop: 10, color: 'var(--ink-wood-soft)', flex: 1 }}>
+                    {work.homeDesc}
+                  </p>
                   <div className="hero-tags" style={{ marginTop: 16 }}>
-                    {work.tags.map((tag, tagIndex) => (
+                    {work.homeTags.map((tag, tagIndex) => (
                       <span
                         key={tag}
                         className={`tag ${tagIndex % 3 === 0 ? 'sun' : tagIndex % 3 === 1 ? 'peach' : 'sky'}`}
@@ -394,8 +442,11 @@ export default function Home() {
                       </span>
                     ))}
                   </div>
+                  <div className="work-journal-hint">
+                    <span>📖 Read Build Journal →</span>
+                  </div>
                 </div>
-              </div>
+              </TiltCard>
             ))}
           </div>
         </div>
@@ -405,22 +456,31 @@ export default function Home() {
         <div className="page-shell">
           <div className="ghibli-card cta-box reveal">
             <div className="cta-painting-bg" aria-hidden="true" />
-            <div className="cta-content">
-              <div className="eyebrow leaf">Start a Project</div>
-              <h2 className="section-title" style={{ marginTop: 18 }}>
-                Need a website that feels bold and still stays solid?
-              </h2>
-              <p className="body-text" style={{ marginTop: 14, color: 'var(--ink-main)', fontWeight: 600 }}>
-                I can help design and build a web experience that feels sharp, expressive, and still highly usable.
-              </p>
-              <div className="hero-actions">
-                <Link to="/contact" className="sticker-btn">Contact Me</Link>
-                <Link to="/about" className="sticker-btn-outline">About Me</Link>
+            <div className="cta-split">
+              <div>
+                <div className="eyebrow leaf">Start a Project</div>
+                <h2 className="section-title" style={{ marginTop: 18 }}>
+                  Need a website that feels bold and still stays solid?
+                </h2>
+                <p className="body-text" style={{ marginTop: 14, color: 'var(--ink-main)', fontWeight: 600 }}>
+                  I can help design and build a web experience that feels sharp, expressive, and still highly usable.
+                </p>
+                <div className="hero-actions">
+                  <Link to="/contact" className="sticker-btn">Contact Me</Link>
+                  <Link to="/about" className="sticker-btn-outline">About Me</Link>
+                </div>
+              </div>
+
+              <div className="cta-scenic-window" aria-hidden="true">
+                <SafeImage src="/illustrations/meadow-hero.jpg" alt="" loading="lazy" />
+                <span className="cta-scenic-caption">✦ Handcrafted Web Experiences</span>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </div>
   )
 }

@@ -845,6 +845,15 @@ html[data-theme="dark"] .washi-tape {
   50% { transform: rotate(4.5deg); }
 }
 
+@keyframes lantern-kick {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(15deg); }
+  45% { transform: rotate(-12deg); }
+  70% { transform: rotate(8deg); }
+  85% { transform: rotate(-4deg); }
+  100% { transform: rotate(0deg); }
+}
+
 @keyframes lantern-pulse {
   0%, 100% { opacity: 0.75; transform: scale(0.96); }
   50% { opacity: 1; transform: scale(1.06); }

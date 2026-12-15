@@ -1,5 +1,5 @@
-import { useEffect, useRef, useId } from 'react'
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useId, useState } from 'react'
+import { AnimatePresence, motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { useTheme } from '../context/ThemeContext'
 
 export function WatercolorCloud({ className = '', style = {}, tint = 'day', scale = 1 }) {
@@ -20,21 +20,18 @@ export function WatercolorCloud({ className = '', style = {}, tint = 'day', scal
       style={{ transform: `scale(${scale})`, ...style }}
       aria-hidden="true"
     >
-      {/* Soft bottom watercolor wash shadow */}
       <path
         d="M36 104C20 104 10 94 12 81C14 69 26 62 39 63C44 45 62 33 83 36C96 18 122 10 147 17C168 23 183 38 189 54C203 47 222 50 232 62C247 59 264 66 270 79C286 80 299 89 298 100C297 110 284 114 265 114H48C43 114 39 109 36 104Z"
         fill={fillShadow}
         opacity={isNight ? '0.56' : '0.65'}
         style={{ transition: 'fill 1s ease, opacity 1s ease' }}
       />
-      {/* Inner puff */}
       <path
         d="M44 98C28 98 18 89 20 76C22 65 33 58 46 59C51 41 69 29 90 33C104 14 130 7 154 15C175 21 188 37 194 52C208 45 226 48 236 60C250 58 266 65 271 77C284 78 294 86 293 95C292 103 281 107 264 107H54C49 107 46 103 44 98Z"
         fill={fillWarm}
         opacity={isNight ? '0.66' : '0.9'}
         style={{ transition: 'fill 1s ease, opacity 1s ease' }}
       />
-      {/* Top cloud crests + silver moonlight rim in night mode */}
       <path
         d="M52 91C37 91 27 83 29 72C31 61 42 55 54 56C59 39 76 28 96 32C110 14 134 8 157 15C177 21 189 36 195 50C208 44 224 47 233 58C247 56 261 63 265 74C276 75 284 82 283 89C282 95 272 98 256 98H62C57 98 54 95 52 91Z"
         fill={fillMain}
@@ -70,7 +67,6 @@ function StarrySkyCanvas({ active }) {
     const starPalette = ['255, 249, 232', '212, 230, 255', '255, 232, 174', '232, 220, 255']
 
     const stars = Array.from({ length: starCount }, () => {
-      // Bias stars slightly toward upper sky so horizon mist stays soft
       const yFactor = Math.pow(Math.random(), 1.25)
       const radius = Math.random() < 0.12 ? 1.55 + Math.random() * 0.75 : 0.55 + Math.random() * 1.05
       return {
@@ -254,7 +250,6 @@ export function GhibliMoon({ size = 112 }) {
         justifyContent: 'center',
       }}
     >
-      {/* Wide Soft Atmospheric Moonlight Halo */}
       <div
         style={{
           position: 'absolute',
@@ -265,7 +260,6 @@ export function GhibliMoon({ size = 112 }) {
           pointerEvents: 'none',
         }}
       />
-      {/* Hand-Painted Cratered Full Moon SVG */}
       <svg
         width={size}
         height={size}
@@ -284,14 +278,12 @@ export function GhibliMoon({ size = 112 }) {
           </radialGradient>
         </defs>
         <circle cx="60" cy="60" r="50" fill={`url(#${moonGradId})`} />
-        {/* Soft Watercolor Lunar Maria / Craters */}
         <ellipse cx="45" cy="44" rx="13" ry="10" transform="rotate(-18 45 44)" fill="#DFD2AB" opacity="0.52" />
         <ellipse cx="73" cy="52" rx="16" ry="12" transform="rotate(22 73 52)" fill="#D9CBA2" opacity="0.44" />
         <circle cx="54" cy="74" r="11" fill="#DFD2AB" opacity="0.42" />
         <circle cx="77" cy="76" r="6.5" fill="#D5C69C" opacity="0.46" />
         <circle cx="36" cy="66" r="5.5" fill="#DDD0A8" opacity="0.4" />
         <circle cx="63" cy="33" r="4.5" fill="#E2D5AF" opacity="0.45" />
-        {/* Delicate Luminous Top-Left Rim Highlight */}
         <path
           d="M24 37A48 48 0 0 1 88 21"
           stroke="#FFFFFF"
@@ -336,7 +328,7 @@ export function SkyBackground({ variant = 'day' }) {
         zIndex: 0,
       }}
     >
-      {/* DAY / SUNSET WATERCOLOR SKY LAYER (Cross-fades smoothly over ~1s) */}
+      {/* DAY / SUNSET WATERCOLOR SKY LAYER — Vivid Hand-Painted Pinterest Scenery + Smart Readability Veil */}
       <div
         style={{
           position: 'absolute',
@@ -344,27 +336,37 @@ export function SkyBackground({ variant = 'day' }) {
           opacity: isDark ? 0 : 1,
           transition: shouldReduceMotion ? 'none' : 'opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1)',
           background: isSunset
-            ? 'linear-gradient(180deg, #E28E75 0%, #F4BC93 34%, #FBE2BA 66%, var(--canvas-cream) 100%)'
-            : 'linear-gradient(180deg, #91CAE6 0%, #C4E5F4 36%, #EBF6FA 68%, var(--canvas-cream) 100%)',
+            ? 'linear-gradient(180deg, #E28E75 0%, #F4BC93 38%, #FBE2BA 70%, var(--canvas-cream) 100%)'
+            : 'linear-gradient(180deg, #74BBE0 0%, #BCE2F3 40%, #EBF6FA 72%, var(--canvas-cream) 100%)',
         }}
       >
+        {/* Crisp Hand-Painted Pinterest Gouache Landscape (No washing-out multiply blend!) */}
         <motion.div
           style={{
             position: 'absolute',
-            inset: '-40px 0 0 0',
+            inset: '-30px 0 0 0',
             y: ySlow,
             backgroundImage: `url(${paintingUrl})`,
             backgroundSize: 'cover',
-            backgroundPosition: isSunset ? 'center 38%' : 'center 32%',
-            opacity: isSunset ? 0.42 : 0.34,
-            mixBlendMode: 'multiply',
-            WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.65) 52%, transparent 94%)',
-            maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.65) 52%, transparent 94%)',
+            backgroundPosition: isSunset ? 'center 42%' : 'center 28%',
+            opacity: isSunset ? 0.78 : 0.72,
+            WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.84) 54%, rgba(0,0,0,0.22) 82%, transparent 98%)',
+            maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.84) 54%, rgba(0,0,0,0.22) 82%, transparent 98%)',
+          }}
+        />
+        {/* Soft Left-Column Text Readability Veil so Hero Typography Stays WCAG AAA While Right Sky Pops */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: isSunset
+              ? 'linear-gradient(96deg, rgba(251, 238, 218, 0.88) 0%, rgba(251, 238, 218, 0.64) 46%, rgba(251, 238, 218, 0.16) 80%, rgba(251, 238, 218, 0.04) 100%)'
+              : 'linear-gradient(96deg, rgba(246, 248, 242, 0.86) 0%, rgba(248, 246, 236, 0.62) 45%, rgba(250, 244, 228, 0.14) 78%, rgba(250, 244, 228, 0.04) 100%)',
           }}
         />
       </div>
 
-      {/* NIGHT INDIGO-VIOLET WATERCOLOR SKY LAYER + WARM TWILIGHT HORIZON REMNANT */}
+      {/* NIGHT INDIGO-VIOLET WATERCOLOR SKY LAYER + MOONLIT PINTEREST SCENERY */}
       <div
         style={{
           position: 'absolute',
@@ -376,19 +378,26 @@ export function SkyBackground({ variant = 'day' }) {
             : 'linear-gradient(180deg, #0B1124 0%, #172144 32%, #2B2E59 58%, #45395A 78%, var(--canvas-cream) 100%)',
         }}
       >
-        {/* Subtle Moonlit Watercolor Landscape Brushwork Texture */}
         <motion.div
           style={{
             position: 'absolute',
-            inset: '-40px 0 0 0',
+            inset: '-30px 0 0 0',
             y: ySlow,
             backgroundImage: `url(${paintingUrl})`,
             backgroundSize: 'cover',
-            backgroundPosition: 'center 35%',
-            opacity: 0.14,
-            filter: 'saturate(0.45) hue-rotate(190deg) brightness(0.6)',
-            WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 55%, transparent 92%)',
-            maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 55%, transparent 92%)',
+            backgroundPosition: isSunset ? 'center 42%' : 'center 28%',
+            opacity: 0.3,
+            filter: 'saturate(0.65) hue-rotate(185deg) brightness(0.55) contrast(1.08)',
+            WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.5) 56%, transparent 94%)',
+            maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.5) 56%, transparent 94%)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(96deg, rgba(16, 22, 44, 0.78) 0%, rgba(20, 28, 52, 0.5) 48%, rgba(16, 22, 44, 0.16) 100%)',
           }}
         />
       </div>
@@ -396,7 +405,7 @@ export function SkyBackground({ variant = 'day' }) {
       {/* Twinkling Hundreds of Stars & Occasional Shooting Star */}
       <StarrySkyCanvas active={isDark} />
 
-      {/* CELESTIAL SUN: Sits high by day, descends smoothly below horizon at night */}
+      {/* CELESTIAL SUN */}
       <motion.div
         initial={false}
         animate={
@@ -413,12 +422,12 @@ export function SkyBackground({ variant = 'day' }) {
           height: isSunset ? '380px' : '290px',
           borderRadius: '50%',
           background: isSunset
-            ? 'radial-gradient(circle, rgba(255, 240, 188, 0.78) 0%, rgba(248, 179, 130, 0.32) 48%, transparent 74%)'
-            : 'radial-gradient(circle, rgba(255, 250, 218, 0.85) 0%, rgba(253, 234, 162, 0.28) 50%, transparent 74%)',
+            ? 'radial-gradient(circle, rgba(255, 240, 188, 0.72) 0%, rgba(248, 179, 130, 0.28) 48%, transparent 74%)'
+            : 'radial-gradient(circle, rgba(255, 250, 218, 0.78) 0%, rgba(253, 234, 162, 0.24) 50%, transparent 74%)',
         }}
       />
 
-      {/* CELESTIAL FULL MOON: Rises gracefully from horizon at night + drifts slowly across sky */}
+      {/* CELESTIAL FULL MOON */}
       <motion.div
         initial={false}
         animate={
@@ -439,14 +448,14 @@ export function SkyBackground({ variant = 'day' }) {
         </div>
       </motion.div>
 
-      {/* Parallax Cloud Layer 1 (Distant) */}
+      {/* Parallax Cloud Layer 1 */}
       <motion.div
         style={{
           position: 'absolute',
           top: '76px',
           left: '4%',
-          width: '280px',
-          opacity: isDark ? 0.72 : 0.78,
+          width: '260px',
+          opacity: isDark ? 0.7 : 0.74,
           y: ySlow,
         }}
       >
@@ -455,14 +464,14 @@ export function SkyBackground({ variant = 'day' }) {
         </div>
       </motion.div>
 
-      {/* Parallax Cloud Layer 2 (Midground Right — drifts past lower edge of moon) */}
+      {/* Parallax Cloud Layer 2 */}
       <motion.div
         style={{
           position: 'absolute',
           top: '132px',
           right: '4%',
-          width: '340px',
-          opacity: isDark ? 0.68 : 0.86,
+          width: '320px',
+          opacity: isDark ? 0.66 : 0.78,
           y: yMid,
         }}
       >
@@ -471,14 +480,14 @@ export function SkyBackground({ variant = 'day' }) {
         </div>
       </motion.div>
 
-      {/* Parallax Cloud Layer 3 (Foreground Soft Puff) */}
+      {/* Parallax Cloud Layer 3 */}
       <motion.div
         style={{
           position: 'absolute',
           top: '252px',
           left: '42%',
-          width: '230px',
-          opacity: isDark ? 0.48 : 0.56,
+          width: '220px',
+          opacity: isDark ? 0.45 : 0.48,
           y: yFast,
         }}
       >
@@ -492,12 +501,18 @@ export function SkyBackground({ variant = 'day' }) {
 
 export function MeadowHorizon({ variant = 'day', showWindmill = true, fadeToCanvas = false }) {
   const ref = useRef(null)
+  const windmillRef = useRef(null)
+  const lanternRef = useRef(null)
+  const [gusting, setGusting] = useState(false)
+  const [lanternLit, setLanternLit] = useState(false)
+
   const uid = useId().replace(/:/g, '')
   const lakeGradId = `ghibliLakeWater-${uid}`
   const cottageGlowId = `cottageNightGlow-${uid}`
   const lanternHaloId = `meadowLanternHalo-${uid}`
   const { isDark } = useTheme()
   const shouldReduceMotion = useReducedMotion()
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
@@ -506,9 +521,34 @@ export function MeadowHorizon({ variant = 'day', showWindmill = true, fadeToCanv
   const backHillY = useTransform(scrollYProgress, [0, 1], [shouldReduceMotion ? 0 : 18, shouldReduceMotion ? 0 : -18])
   const midHillY = useTransform(scrollYProgress, [0, 1], [shouldReduceMotion ? 0 : 28, shouldReduceMotion ? 0 : -24])
 
+  const triggerWindmillGust = () => {
+    setGusting(true)
+    if (windmillRef.current) {
+      const rect = windmillRef.current.getBoundingClientRect()
+      window.dispatchEvent(
+        new CustomEvent('ghibli:gust', {
+          detail: { x: rect.left + rect.width * 0.35, y: rect.top + rect.height * 0.45 },
+        })
+      )
+    }
+    setTimeout(() => setGusting(false), 2400)
+  }
+
+  const triggerLanternFireflies = () => {
+    setLanternLit(true)
+    if (lanternRef.current) {
+      const rect = lanternRef.current.getBoundingClientRect()
+      window.dispatchEvent(
+        new CustomEvent('ghibli:lantern-burst', {
+          detail: { x: rect.left + rect.width * 0.65, y: rect.top + rect.height * 0.36 },
+        })
+      )
+    }
+    setTimeout(() => setLanternLit(false), 2200)
+  }
+
   const isSunset = variant === 'sunset'
 
-  // Palette adapts seamlessly between Day, Sunset, and Moonlit Night
   const hillBack = isDark ? '#21364B' : isSunset ? '#7D8C6D' : '#A9D18E'
   const hillMid = isDark ? '#182A3D' : isSunset ? '#526D53' : '#79B469'
   const hillFront = isDark ? '#122130' : isSunset ? '#354F3E' : '#558E4F'
@@ -526,19 +566,19 @@ export function MeadowHorizon({ variant = 'day', showWindmill = true, fadeToCanv
   return (
     <div
       ref={ref}
-      aria-hidden="true"
       style={{
         position: 'relative',
         width: '100%',
-        height: showWindmill ? '220px' : '150px',
+        height: showWindmill ? '226px' : '150px',
         overflow: 'hidden',
         pointerEvents: 'none',
         marginTop: '-24px',
-        zIndex: 2,
+        zIndex: 3,
       }}
     >
       {/* Distant Rolling Hill + Moonlight Rim Light */}
       <motion.svg
+        aria-hidden="true"
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', y: backHillY }}
         viewBox="0 0 1440 220"
         preserveAspectRatio="none"
@@ -560,9 +600,10 @@ export function MeadowHorizon({ variant = 'day', showWindmill = true, fadeToCanv
         )}
       </motion.svg>
 
-      {/* Midground Rolling Hill + Moonlit Cove Lake + Windmill Cottage */}
+      {/* Midground Rolling Hill + Moonlit Cove Lake + Interactive Windmill Cottage */}
       <motion.div style={{ position: 'absolute', inset: 0, y: midHillY }}>
         <svg
+          aria-hidden="true"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
           viewBox="0 0 1440 220"
           preserveAspectRatio="none"
@@ -609,14 +650,59 @@ export function MeadowHorizon({ variant = 'day', showWindmill = true, fadeToCanv
 
         {showWindmill && (
           <div
+            ref={windmillRef}
+            role="button"
+            tabIndex={0}
+            aria-label="Spin the meadow windmill"
+            title="Click me for a meadow breeze! 🍃"
+            onClick={triggerWindmillGust}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                triggerWindmillGust()
+              }
+            }}
             style={{
               position: 'absolute',
               right: '13%',
               bottom: '54px',
-              width: '124px',
-              height: '132px',
+              width: '128px',
+              height: '136px',
+              pointerEvents: 'auto',
+              cursor: 'pointer',
+              outline: 'none',
             }}
           >
+            {/* Floating Easter Egg Micro-Toast */}
+            <AnimatePresence>
+              {gusting && !shouldReduceMotion && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8, scale: 0.85 }}
+                  animate={{ opacity: 1, y: -12, scale: 1 }}
+                  exit={{ opacity: 0, y: -24 }}
+                  transition={{ duration: 0.35 }}
+                  style={{
+                    position: 'absolute',
+                    top: '-10px',
+                    left: '-14px',
+                    padding: '3px 11px',
+                    borderRadius: '999px',
+                    background: 'var(--surface-paper-solid)',
+                    border: '1px solid var(--border-paper-strong)',
+                    boxShadow: 'var(--shadow-sticker)',
+                    fontFamily: 'var(--font-hand)',
+                    fontSize: '1rem',
+                    fontWeight: 700,
+                    color: 'var(--meadow-deep)',
+                    whiteSpace: 'nowrap',
+                    pointerEvents: 'none',
+                  }}
+                >
+                  🍃 Meadow breeze!
+                </motion.div>
+              )}
+            </AnimatePresence>
+
             <svg viewBox="0 0 128 134" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <radialGradient id={cottageGlowId} cx="50%" cy="50%" r="50%">
@@ -626,47 +712,41 @@ export function MeadowHorizon({ variant = 'day', showWindmill = true, fadeToCanv
                 </radialGradient>
               </defs>
 
-              {/* Warm Ambient Cottage Glow Spill in Night Mode */}
               {isDark && <circle cx="64" cy="84" r="46" fill={`url(#${cottageGlowId})`} />}
 
-              {/* Gentle Chimney Smoke Puffs */}
               <circle cx="84" cy="36" r="4.5" fill={isDark ? '#B7C5E4' : '#FFFDF7'} opacity={isDark ? '0.32' : '0.55'} />
               <circle cx="89" cy="26" r="6" fill={isDark ? '#B7C5E4' : '#FFFDF7'} opacity={isDark ? '0.24' : '0.4'} />
               <circle cx="96" cy="16" r="7.5" fill={isDark ? '#B7C5E4' : '#FFFDF7'} opacity={isDark ? '0.16' : '0.25'} />
 
-              {/* Chimney */}
               <rect x="79" y="44" width="8" height="16" rx="2" fill={isDark ? '#69414A' : '#9E5A47'} />
 
-              {/* Cozy Cottage Body */}
               <path d="M40 72L64 50L88 72V106H40V72Z" fill={cottageWall} stroke={cottageStroke} strokeWidth="1.8" />
-              {/* Pitched Roof + Moonlit Ridge */}
               <path d="M34 74L64 46L94 74" stroke={cottageRoof} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
               {isDark && <path d="M64 46L94 74" stroke="#C8DAEE" strokeWidth="1.3" strokeLinecap="round" opacity="0.5" />}
 
-              {/* Glowing Cottage Windows & Wooden Door */}
               <rect x="47" y="78" width="12" height="12" rx="2" fill={windowFill} stroke={cottageStroke} strokeWidth="1.4" />
-              {/* Window Cross Mullions */}
               <path d="M53 78V90M47 84H59" stroke={isDark ? '#B37328' : '#6E5039'} strokeWidth="1.1" />
-              {/* Attic Warm Round Window */}
               <circle cx="64" cy="63" r="4.2" fill={windowFill} stroke={cottageStroke} strokeWidth="1.2" />
 
               <rect x="67" y="80" width="11" height="26" rx="3" fill={isDark ? '#573B2A' : '#8C5E3C'} stroke={cottageStroke} strokeWidth="1.5" />
 
-              {/* Tiny Swaying Porch Lantern by Cottage Eave */}
               <g style={{ transformOrigin: '93px 75px', animation: 'lantern-sway 4.2s ease-in-out infinite' }}>
                 <line x1="93" y1="74" x2="93" y2="80" stroke={cottageStroke} strokeWidth="1.2" />
                 {isDark && <circle cx="93" cy="83" r="9" fill={`url(#${cottageGlowId})`} />}
                 <ellipse cx="93" cy="83" rx="3.2" ry="4.2" fill={isDark ? '#FFE078' : '#F6B86B'} stroke={cottageStroke} strokeWidth="1" />
               </g>
 
-              {/* Windmill Tower */}
               <path d="M24 106L30 56H44L50 106H24Z" fill={cottageTower} stroke={cottageStroke} strokeWidth="1.8" />
               <path d="M26 57L37 44L48 57H26Z" fill={cottageRoof} stroke={cottageStroke} strokeWidth="1.5" />
-              {/* Tiny Tower Window */}
               <rect x="34.5" y="75" width="5" height="7" rx="2" fill={windowFill} opacity={isDark ? '0.95' : '0.7'} />
 
-              {/* Rotating Wooden Windmill Blades */}
-              <g style={{ transformOrigin: '37px 58px', animation: 'windmill-spin 18s linear infinite' }}>
+              {/* Rotating Wooden Windmill Blades — Spins Briskly When Clicked! */}
+              <g
+                style={{
+                  transformOrigin: '37px 58px',
+                  animation: `windmill-spin ${gusting ? '2.1s' : '18s'} linear infinite`,
+                }}
+              >
                 <line x1="37" y1="20" x2="37" y2="96" stroke={isDark ? '#3E2E2A' : '#6E472B'} strokeWidth="2.4" strokeLinecap="round" />
                 <line x1="-1" y1="58" x2="75" y2="58" stroke={isDark ? '#3E2E2A' : '#6E472B'} strokeWidth="2.4" strokeLinecap="round" />
                 <rect x="38" y="22" width="7" height="26" rx="1.5" fill={bladeSailFill} fillOpacity={isDark ? '0.62' : '0.82'} stroke={isDark ? '#594741' : '#8C5E3C'} strokeWidth="1.2" />
@@ -682,6 +762,7 @@ export function MeadowHorizon({ variant = 'day', showWindmill = true, fadeToCanv
 
       {/* Foreground Meadow & Moonlight Rim */}
       <svg
+        aria-hidden="true"
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
         viewBox="0 0 1440 220"
         preserveAspectRatio="none"
@@ -702,26 +783,69 @@ export function MeadowHorizon({ variant = 'day', showWindmill = true, fadeToCanv
         )}
       </svg>
 
-      {/* Rustic Meadow Wooden Lantern Post with Gently Swaying Paper Lantern */}
+      {/* Interactive Meadow Wooden Lantern Post — Releases Fireflies When Clicked! */}
       {showWindmill && (
         <div
+          ref={lanternRef}
+          role="button"
+          tabIndex={0}
+          aria-label="Tap the meadow lantern"
+          title="Click me to release fireflies! ✨"
+          onClick={triggerLanternFireflies}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              triggerLanternFireflies()
+            }
+          }}
           style={{
             position: 'absolute',
             left: '18%',
             bottom: '22px',
-            width: '74px',
-            height: '98px',
+            width: '78px',
+            height: '102px',
+            pointerEvents: 'auto',
+            cursor: 'pointer',
+            outline: 'none',
           }}
         >
+          <AnimatePresence>
+            {lanternLit && !shouldReduceMotion && (
+              <motion.div
+                initial={{ opacity: 0, y: 8, scale: 0.85 }}
+                animate={{ opacity: 1, y: -14, scale: 1 }}
+                exit={{ opacity: 0, y: -26 }}
+                transition={{ duration: 0.35 }}
+                style={{
+                  position: 'absolute',
+                  top: '-14px',
+                  left: '-8px',
+                  padding: '3px 11px',
+                  borderRadius: '999px',
+                  background: 'var(--surface-paper-solid)',
+                  border: '1px solid var(--border-paper-strong)',
+                  boxShadow: 'var(--shadow-sticker)',
+                  fontFamily: 'var(--font-hand)',
+                  fontSize: '1rem',
+                  fontWeight: 700,
+                  color: 'var(--tag-sun-ink)',
+                  whiteSpace: 'nowrap',
+                  pointerEvents: 'none',
+                }}
+              >
+                ✨ Firefly wish!
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           <svg viewBox="0 0 74 98" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <radialGradient id={lanternHaloId} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#FFE68A" stopOpacity="0.85" />
-                <stop offset="45%" stopColor="#F8AD42" stopOpacity="0.34" />
+                <stop offset="0%" stopColor="#FFE68A" stopOpacity="0.9" />
+                <stop offset="45%" stopColor="#F8AD42" stopOpacity="0.38" />
                 <stop offset="100%" stopColor="#F8AD42" stopOpacity="0" />
               </radialGradient>
             </defs>
-            {/* Curved Wooden Post */}
             <path
               d="M20 96V34C20 22 28 16 42 16H50"
               stroke={isDark ? '#4B382E' : '#7A5236'}
@@ -730,13 +854,19 @@ export function MeadowHorizon({ variant = 'day', showWindmill = true, fadeToCanv
             />
             <path d="M20 38L34 17" stroke={isDark ? '#3E2D25' : '#69452C'} strokeWidth="2.2" strokeLinecap="round" />
 
-            {/* Swaying Paper Lantern Assembly */}
-            <g style={{ transformOrigin: '48px 16px', animation: 'lantern-sway 4.8s ease-in-out infinite' }}>
-              {isDark && (
+            <g
+              style={{
+                transformOrigin: '48px 16px',
+                animation: lanternLit
+                  ? 'lantern-kick 1.2s ease-in-out 1'
+                  : 'lantern-sway 4.8s ease-in-out infinite',
+              }}
+            >
+              {(isDark || lanternLit) && (
                 <circle
                   cx="48"
                   cy="34"
-                  r="26"
+                  r={lanternLit ? '31' : '26'}
                   fill={`url(#${lanternHaloId})`}
                   style={{ transformOrigin: '48px 34px', animation: 'lantern-pulse 3.6s ease-in-out infinite' }}
                 />
@@ -748,12 +878,11 @@ export function MeadowHorizon({ variant = 'day', showWindmill = true, fadeToCanv
                 cy="33.5"
                 rx="8.2"
                 ry="10"
-                fill={isDark ? '#FFE27A' : '#FCE5B4'}
+                fill={isDark || lanternLit ? '#FFE27A' : '#FCE5B4'}
                 stroke={isDark ? '#D9892B' : '#B56B45'}
                 strokeWidth="1.4"
               />
-              {/* Warm Inner Wick Flame */}
-              <circle cx="48" cy="33.5" r="3.4" fill={isDark ? '#FFFBE6' : '#F8B956'} />
+              <circle cx="48" cy="33.5" r="3.4" fill={isDark || lanternLit ? '#FFFDF0' : '#F8B956'} />
               <path d="M40.5 31H55.5M40.5 36H55.5" stroke={isDark ? '#E09234' : '#C97C50'} strokeWidth="0.9" opacity="0.65" />
               <rect x="44" y="42.8" width="8" height="2.4" rx="1" fill="#4A3224" />
             </g>
@@ -761,8 +890,9 @@ export function MeadowHorizon({ variant = 'day', showWindmill = true, fadeToCanv
         </div>
       )}
 
-      {/* Swaying Wildflower & Grass Tufts (with glistening moonlight dewdrops at night) */}
+      {/* Swaying Wildflower & Grass Tufts */}
       <div
+        aria-hidden="true"
         style={{
           position: 'absolute',
           bottom: '4px',
@@ -789,7 +919,6 @@ export function MeadowHorizon({ variant = 'day', showWindmill = true, fadeToCanv
             <path d="M12 34C11 23 7 15 3 9" stroke={grassStrokeA} strokeWidth="2.2" strokeLinecap="round" />
             <path d="M22 34C22 21 25 13 29 6" stroke={grassStrokeB} strokeWidth="2.2" strokeLinecap="round" />
             <path d="M33 34C35 24 40 16 46 11" stroke={grassStrokeA} strokeWidth="2.2" strokeLinecap="round" />
-            {/* Tiny Wildflower Blossom */}
             <circle
               cx={idx % 2 === 0 ? '29' : '46'}
               cy={idx % 2 === 0 ? '6' : '10'}
@@ -802,7 +931,6 @@ export function MeadowHorizon({ variant = 'day', showWindmill = true, fadeToCanv
               r="1.4"
               fill={isDark ? '#F5B04C' : '#E58B5B'}
             />
-            {/* Glistening Night Dewdrops (Embun Malam) */}
             {isDark && (
               <>
                 <circle cx="5" cy="11" r="1.2" fill="#E6F8FF" opacity="0.88" />
@@ -815,6 +943,7 @@ export function MeadowHorizon({ variant = 'day', showWindmill = true, fadeToCanv
 
       {fadeToCanvas && (
         <div
+          aria-hidden="true"
           style={{
             position: 'absolute',
             left: 0,

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useReveal } from '../hooks/useReveal'
 import SafeImage from '../components/SafeImage'
+import TiltCard from '../components/TiltCard'
 import { AnimatedHeroTitle, BotanicalSprig, SkillCharmIcon } from '../components/GhibliScenery'
 
 const css = `
@@ -13,7 +14,7 @@ const css = `
   }
   .edu-grid {
     display: grid;
-    grid-template-columns: 0.92fr 1.08fr;
+    grid-template-columns: 0.94fr 1.06fr;
     margin-top: 32px;
     gap: 26px;
     align-items: stretch;
@@ -25,7 +26,7 @@ const css = `
     gap: 22px;
   }
 
-  /* Polaroid / Atelier Painting Frame (with warm lantern glow in Night Mode) */
+  /* Polaroid / Atelier Painting Frame (with 3D Diorama Tilt + Night Lantern Glow) */
   .polaroid-frame {
     background: var(--surface-polaroid-gradient);
     padding: 20px 20px 28px;
@@ -33,11 +34,8 @@ const css = `
     border: 1.5px solid var(--border-paper-strong);
     box-shadow: var(--shadow-polaroid);
     position: relative;
-    transform: rotate(2deg);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
   }
   .polaroid-frame:hover {
-    transform: translateY(-6px) rotate(0.4deg);
     box-shadow: var(--shadow-polaroid-hover);
   }
   .polaroid-canvas {
@@ -64,7 +62,7 @@ const css = `
     flex-wrap: wrap;
   }
 
-  /* Education Journal Card */
+  /* Education Journal Card + Vivid Studio Window Painting Frame */
   .edu-card {
     padding: 28px;
     display: flex;
@@ -74,11 +72,29 @@ const css = `
   }
   .edu-window-art {
     margin-top: 22px;
-    height: 158px;
-    border-radius: 16px;
+    height: 204px;
+    border-radius: 18px;
     overflow: hidden;
-    border: 2px solid var(--frame-border);
+    border: 3px solid var(--frame-border);
     box-shadow: var(--shadow-soft);
+    position: relative;
+  }
+  .edu-card:hover .edu-window-art img {
+    transform: scale(1.04);
+  }
+  .edu-window-caption {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--surface-paper);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-paper-strong);
+    font-family: var(--font-hand);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink-main);
   }
 
   /* Collectibles Curio Box ("Item Koleksi") */
@@ -152,7 +168,6 @@ const css = `
       grid-template-columns: 1fr;
     }
     .polaroid-frame {
-      transform: none;
       max-width: 450px;
       margin: 0 auto;
     }
@@ -197,19 +212,21 @@ export default function About() {
           </div>
 
           <motion.div
-            className="polaroid-frame reveal-right"
+            className="reveal-right"
             animate={shouldReduceMotion ? undefined : { y: [0, -6, 0] }}
             transition={shouldReduceMotion ? undefined : { duration: 7, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <div className="washi-tape sage" />
-            <BotanicalSprig style={{ position: 'absolute', top: -10, right: -8, zIndex: 5 }} />
-            <div className="polaroid-canvas">
-              <SafeImage src="/photo/profile-2.jpeg" alt="Risky Januar" loading="lazy" />
-            </div>
-            <div className="polaroid-caption">
-              <span className="tag sun">Fullstack Developer</span>
-              <span className="hand-note">Risky Januar (Iky) ✦</span>
-            </div>
+            <TiltCard className="polaroid-frame" maxTilt={6} baseRotate={2}>
+              <div className="washi-tape sage" />
+              <BotanicalSprig style={{ position: 'absolute', top: -10, right: -8, zIndex: 5 }} />
+              <div className="polaroid-canvas">
+                <SafeImage src="/photo/profile-2.jpeg" alt="Risky Januar" loading="lazy" />
+              </div>
+              <div className="polaroid-caption">
+                <span className="tag sun">Fullstack Developer</span>
+                <span className="hand-note">Risky Januar (Iky) ✦</span>
+              </div>
+            </TiltCard>
           </motion.div>
         </div>
       </section>
@@ -229,6 +246,7 @@ export default function About() {
               </div>
               <div className="edu-window-art" aria-hidden="true">
                 <SafeImage src="/illustrations/workshop-desk.jpg" alt="" loading="lazy" />
+                <span className="edu-window-caption">✦ Studio &amp; Craft</span>
               </div>
             </div>
 
@@ -258,16 +276,17 @@ export default function About() {
           <h2 className="section-title reveal delay-1" style={{ marginTop: 16 }}>How I work</h2>
           <div className="values-grid">
             {values.map((value, index) => (
-              <div
+              <TiltCard
                 key={value.title}
                 className={`ghibli-card value-card reveal delay-${index + 1}`}
+                maxTilt={4.5}
               >
                 <div className="value-emblem" style={{ background: value.tint }} aria-hidden="true">
                   {value.icon}
                 </div>
                 <h3 className="card-title">{value.title}</h3>
                 <p className="body-text" style={{ marginTop: 10 }}>{value.desc}</p>
-              </div>
+              </TiltCard>
             ))}
           </div>
         </div>

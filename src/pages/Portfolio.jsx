@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useReveal } from '../hooks/useReveal'
 import SafeImage from '../components/SafeImage'
+import TiltCard from '../components/TiltCard'
+import ProjectModal from '../components/ProjectModal'
+import { PROJECTS_DATA } from '../data/projectsData'
 import { AnimatedHeroTitle, BotanicalSprig } from '../components/GhibliScenery'
 
 const css = `
@@ -24,6 +27,8 @@ const css = `
     display: flex;
     flex-direction: column;
     position: relative;
+    cursor: pointer;
+    height: 100%;
   }
   /* Brass wooden nail pins in top corners for wooden signboard cards */
   .signboard-pins {
@@ -44,7 +49,7 @@ const css = `
     box-shadow: 0 2px 4px rgba(18, 14, 10, 0.35);
   }
   .project-thumb {
-    height: 244px;
+    height: 250px;
     margin: 24px 18px 0;
     border-radius: 18px;
     overflow: hidden;
@@ -64,7 +69,7 @@ const css = `
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(24, 20, 18, 0.24);
+    background: rgba(24, 20, 18, 0.2);
   }
   .ongoing-pill {
     padding: 10px 20px;
@@ -115,49 +120,13 @@ const css = `
   }
 `
 
-const projects = [
-  {
-    id: 1,
-    cat: 'web',
-    title: 'Catering Family Jakarta',
-    desc: 'A fullstack catering application for managing menus, orders, customers, and the admin dashboard.',
-    image: '/photo/catering.png',
-    tags: ['Laravel', 'Vue.js', 'MySQL'],
-    github: 'https://github.com/Ikyyy01',
-    live: 'https://cateringfamilyjakarta.store',
-    surface: 'wood',
-  },
-  {
-    id: 2,
-    cat: 'web',
-    title: 'Undercover Party Game',
-    desc: 'A multiplayer browser game built for lightweight, interactive, and playful sessions.',
-    image: '/photo/undercover.png',
-    tags: ['React', 'TypeScript', 'CSS3'],
-    github: 'https://github.com/Ikyyy01',
-    live: 'https://undercoveriky.vercel.app',
-    surface: 'paper',
-  },
-  {
-    id: 3,
-    cat: 'ongoing',
-    title: 'Next Project',
-    desc: 'A new project currently in planning and development.',
-    image: null,
-    fallbackArt: '/illustrations/workshop-desk.jpg',
-    tags: ['In Progress'],
-    github: null,
-    live: null,
-    surface: 'wood',
-  },
-]
-
 export default function Portfolio() {
   const [active, setActive] = useState('all')
+  const [selectedProject, setSelectedProject] = useState(null)
   const shouldReduceMotion = useReducedMotion()
   useReveal(active)
 
-  const visible = active === 'all' ? projects : projects.filter((project) => project.cat === active)
+  const visible = active === 'all' ? PROJECTS_DATA : PROJECTS_DATA.filter((project) => project.cat === active)
 
   return (
     <div>
@@ -172,7 +141,7 @@ export default function Portfolio() {
             style={{ marginTop: 20 }}
           />
           <p className="body-text muted reveal delay-2" style={{ marginTop: 20, fontWeight: 500 }}>
-            Project cards are large, bold, and tactile to match the neubrutalism design direction.
+            Every project is crafted with clean architecture under the hood and a warm, intuitive interface on the surface — click any card to explore its build journal.
           </p>
         </div>
       </section>
@@ -198,66 +167,91 @@ export default function Portfolio() {
               {visible.map((project) => {
                 const isWood = project.surface === 'wood'
                 return (
-                  <motion.article
+                  <motion.div
                     key={project.id}
                     layout={!shouldReduceMotion}
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 20, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    className={`${isWood ? 'wood-card' : 'ghibli-card'} project-card`}
                   >
-                    {isWood ? (
-                      <div className="signboard-pins" aria-hidden="true">
-                        <span className="signboard-pin" />
-                        <span className="signboard-pin" />
-                      </div>
-                    ) : (
-                      <div className="washi-tape sage" />
-                    )}
-
-                    <div className="project-thumb">
-                      {project.image ? (
-                        <SafeImage src={project.image} alt={project.title} loading="lazy" />
+                    <TiltCard
+                      as="article"
+                      maxTilt={5}
+                      className={`${isWood ? 'wood-card' : 'ghibli-card'} project-card`}
+                      onClick={() => setSelectedProject(project)}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Open build journal for ${project.title}`}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          setSelectedProject(project)
+                        }
+                      }}
+                    >
+                      {isWood ? (
+                        <div className="signboard-pins" aria-hidden="true">
+                          <span className="signboard-pin" />
+                          <span className="signboard-pin" />
+                        </div>
                       ) : (
-                        <>
-                          <SafeImage src={project.fallbackArt} alt={project.title} loading="lazy" />
-                          <div className="ongoing-badge">
-                            <span className="ongoing-pill" aria-label="In Progress">🚧</span>
-                          </div>
-                        </>
+                        <div className="washi-tape sage" />
                       )}
-                    </div>
 
-                    <div className="project-body">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, alignItems: 'start' }}>
-                        <h3 className="card-title" style={{ fontSize: '1.5rem', color: isWood ? 'var(--ink-wood)' : 'var(--ink-main)' }}>
-                          {project.title}
-                        </h3>
-                        <span className="project-arrow" aria-hidden="true">↗</span>
+                      <div className="project-thumb">
+                        {project.image ? (
+                          <SafeImage src={project.image} alt={project.title} loading="lazy" />
+                        ) : (
+                          <>
+                            <SafeImage src={project.fallbackArt} alt={project.title} loading="lazy" />
+                            <div className="ongoing-badge">
+                              <span className="ongoing-pill" aria-label="In Progress">🚧</span>
+                            </div>
+                          </>
+                        )}
                       </div>
-                      <p
-                        className="body-text"
-                        style={{
-                          marginTop: 12,
-                          flex: 1,
-                          color: isWood ? 'var(--ink-wood-soft)' : 'var(--ink-soft)',
-                        }}
-                      >
-                        {project.desc}
-                      </p>
-                      <div className="project-tags" style={{ marginTop: 16 }}>
-                        {project.tags.map((tag, tagIndex) => (
-                          <span
-                            key={tag}
-                            className={`tag ${tagIndex % 3 === 0 ? 'sun' : tagIndex % 3 === 1 ? 'peach' : 'sky'}`}
+
+                      <div className="project-body">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, alignItems: 'start' }}>
+                          <h3 className="card-title" style={{ fontSize: '1.5rem', color: isWood ? 'var(--ink-wood)' : 'var(--ink-main)' }}>
+                            {project.title}
+                          </h3>
+                          <span className="project-arrow" aria-hidden="true" title="Open build journal">↗</span>
+                        </div>
+                        <p
+                          className="body-text"
+                          style={{
+                            marginTop: 12,
+                            flex: 1,
+                            color: isWood ? 'var(--ink-wood-soft)' : 'var(--ink-soft)',
+                          }}
+                        >
+                          {project.desc}
+                        </p>
+                        <div className="project-tags" style={{ marginTop: 16 }}>
+                          {project.tags.map((tag, tagIndex) => (
+                            <span
+                              key={tag}
+                              className={`tag ${tagIndex % 3 === 0 ? 'sun' : tagIndex % 3 === 1 ? 'peach' : 'sky'}`}
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div
+                          style={{ marginTop: 20, display: 'flex', gap: 10, flexWrap: 'wrap' }}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <button
+                            type="button"
+                            className="sticker-btn warm"
+                            style={{ minHeight: 42, padding: '8px 18px', fontSize: '.9rem' }}
+                            onClick={() => setSelectedProject(project)}
                           >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                      {(project.github || project.live) && (
-                        <div style={{ marginTop: 20, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                            📖 Build Journal
+                          </button>
                           {project.github && (
                             <a
                               href={project.github}
@@ -281,9 +275,9 @@ export default function Portfolio() {
                             </a>
                           )}
                         </div>
-                      )}
-                    </div>
-                  </motion.article>
+                      </div>
+                    </TiltCard>
+                  </motion.div>
                 )
               })}
             </AnimatePresence>
@@ -305,6 +299,8 @@ export default function Portfolio() {
           </div>
         </div>
       </section>
+
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </div>
   )
 }
